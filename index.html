@@ -360,7 +360,7 @@ function veThiep1(o,H,doThu,lech){var W=1080,c=document.createElement('canvas');
  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fff6cf');g.addColorStop(1,'#ece4f4');x.fillStyle=g;x.fillRect(0,0,W,H);
  function rr(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
  x.lineWidth=10;x.strokeStyle='#4f3f63';rr(40,40,W-80,H-80,40);x.stroke();x.lineWidth=4;x.strokeStyle='#7c678e';rr(64,64,W-128,H-128,30);x.stroke();
- x.textAlign='center';var y=110+(lech||0);y=veDen(x,W/2,y)+50;x.textAlign='center';x.fillStyle='#4f3f63';x.font='italic 36px Georgia,serif';x.fillText('Một người sáng lên, sáng cả sơn hà',W/2,y);y+=64;
+ x.textAlign='center';var y=110+(lech||0);y=veDen(x,W/2,y)+50;x.textAlign='center';x.fillStyle='#4f3f63';x.font='italic 36px Georgia,serif';x.fillText('Một người sáng lên trước là sáng cả sơn hà',W/2,y);y+=64;
  x.fillStyle='#4f6649';x.font='600 40px system-ui,sans-serif';x.fillText(o.tren,W/2,y);y+=60;
  if(o.ten){x.fillStyle='#665a73';x.font='34px system-ui,sans-serif';x.fillText('trao cho',W/2,y);y+=100;x.fillStyle='#4f3f63';x.font='bold 96px Georgia,serif';x.fillText(o.ten,W/2,y);var tw=Math.min(x.measureText(o.ten).width,800);x.fillStyle='#ffd51e';x.fillRect(W/2-tw/2,y+18,tw,12);y+=90}
  if(o.nhan){x.fillStyle='#33283f';x.font='36px system-ui,sans-serif';x.fillText(o.nhanTruoc||'',W/2,y);y+=70;x.font='bold 48px system-ui,sans-serif';var bw=x.measureText(o.nhan).width+80;x.fillStyle='#ffd51e';rr(W/2-bw/2,y-52,bw,76,38);x.fill();x.fillStyle='#4f3f63';x.fillText(o.nhan,W/2,y);y+=90}
