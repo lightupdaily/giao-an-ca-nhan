@@ -122,6 +122,8 @@ textarea{resize:vertical;min-height:64px}
 .giai{display:block;font-family:var(--body);font-size:14px;font-weight:400;color:var(--fg)}
 .nqs{grid-template-columns:1fr}
 .nq>summary{font-family:var(--body);font-size:16px;font-weight:600;line-height:1.4}
+.tkngay p{background:var(--paper);border-radius:6px;padding:8px 12px;font-weight:600;color:var(--accent);margin-bottom:6px}
+.linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;font-size:14px;cursor:pointer;padding:8px 4px;min-height:40px}
 .tn{font-family:"Snell Roundhand","Segoe Script",cursive;font-size:28px;text-align:right;color:var(--accent);margin-top:32px}
 .hide,[hidden]{display:none!important}
 @media(max-width:760px){table.pc,table.pc tbody,table.pc tr,table.pc td,table.pc tbody th{display:block;width:100%!important}table.pc thead{display:none}table.pc tbody tr{border:1px solid var(--line);border-radius:12px;margin-bottom:16px;padding:14px 16px}table.pc th,table.pc td{border:0;padding:6px 0}table.pc .lab{display:block}}
@@ -178,20 +180,21 @@ textarea{resize:vertical;min-height:64px}
    <div class="bcs" id="bcs"></div>
    <button class="btn sun" id="addbc" type="button">+ BỐI CẢNH</button>
   </div>
-  <div class="sheet pm"><h3>Tối: soi lại, chỉ đếm thành công</h3>
-   <div class="two"><div class="f"><span class="lb">4. Nhớ chủ đích (lần)</span><div class="cnt"><button type="button" data-c="nho" data-d="-1" aria-label="Bớt một lần nhớ">−</button><output id="nho">0</output><button type="button" data-c="nho" data-d="1" aria-label="Thêm một lần nhớ">+</button></div></div>
+  <div class="sheet pm"><h3>Tối: tổng kết ngày</h3>
+   <div id="tkngay" class="tkngay"></div>
+   <div class="two" hidden><div class="f"><span class="lb">4. Nhớ chủ đích (lần)</span><div class="cnt"><button type="button" data-c="nho" data-d="-1" aria-label="Bớt một lần nhớ">−</button><output id="nho">0</output><button type="button" data-c="nho" data-d="1" aria-label="Thêm một lần nhớ">+</button></div></div>
    <div class="f"><span class="lb">Thắp đèn (lần)</span><div class="cnt"><button type="button" data-c="thap" data-d="-1" aria-label="Bớt một lần thắp đèn">−</button><output id="thap">0</output><button type="button" data-c="thap" data-d="1" aria-label="Thêm một lần thắp đèn">+</button></div></div></div>
-   <p class="small soft">Nhớ chủ đích: lần bạn nhớ ra phẩm chất đã chọn sáng nay. Thắp đèn: lần bạn sống được bất kỳ phẩm chất nào.</p>
-   <div class="f"><label for="khac">Phẩm chất khác đã hiện ra</label><input type="text" id="khac" data-k="khac" placeholder="Ví dụ: Biết ơn, Thích nghi" autocomplete="off"></div>
-   <div class="f"><span class="lb">5. Tô đậm: những lần mình làm tốt</span><div id="dam" class="dam"></div><span class="small soft">Bấm ★ Tô đậm ở bối cảnh trong ngày. Tối chỉ ghi nhận những lần làm tốt, không chấm lỗi.</span></div>
+   
+   <div class="f" hidden><label for="khac">Phẩm chất khác đã hiện ra</label><input type="text" id="khac" data-k="khac" placeholder="Ví dụ: Biết ơn, Thích nghi" autocomplete="off"></div>
+   <div class="f"><span class="lb">Những lần tô đậm</span><div id="dam" class="dam"></div><span class="small soft">Bấm ★ Tô đậm ở bối cảnh trong ngày. Tối chỉ ghi nhận những lần làm tốt, không chấm lỗi.</span></div>
    <details id="cu" hidden><summary class="small">Ghi theo cách cũ</summary>
    <div class="f"><label for="bc">5. Bối cảnh đáng nhớ nhất</label><textarea id="bc" data-k="bc" placeholder="Ví dụ: Con làm đổ sữa đúng lúc mình đang vội đi làm."></textarea></div>
    <div class="f"><label for="chon">Tôi đã chọn</label><textarea id="chon" data-k="chon" placeholder="Ví dụ: Tôi chọn LÀ bình an: thở một hơi rồi cùng con lau."></textarea></div>
    <div class="f"><label for="nhodau">Nhờ</label><input type="text" id="nhodau" data-k="nhodau" placeholder="Ví dụ: Nhờ chữ BỐI CẢNH dán ở tủ lạnh." autocomplete="off"></div>
    </details>
-   <div class="f"><label for="vui">6. Tôi vui vì làm được</label><textarea id="vui" data-k="vui" placeholder="Ví dụ: Tôi vui vì đã hỏi con trước khi trách."></textarea><p class="luong">…và niềm vui đó là <b>phần thưởng trong lương tâm</b>.</p></div>
+   <div class="f"><label for="vui">Tối nay: Tôi vui vì…</label><p class="small soft">Gợi ý: hôm nay mình làm được điều gì, cảm nhận trong lòng ra sao.</p><div class="bar"><button class="btn sun" id="mic2" type="button">🎤 Bấm để nói</button><span class="small soft" id="micst2" aria-live="polite"></span></div><textarea id="vui" rows="4" data-k="vui" placeholder="Ví dụ: Tôi vui vì sáng nay đã hỏi con lo điều gì thay vì giục, con kể hết và hai mẹ con cùng hiểu lại chữ bị chê. Lòng mình thấy ấm."></textarea><p class="luong">…và niềm vui đó là <b>phần thưởng trong lương tâm</b>.</p></div>
   </div>
-  <div class="bar"><button class="btn" id="copy" type="button">Chép thành chữ</button></div>
+  <div class="bar"><button class="linkbtn" id="copy" type="button">Sao chép để gửi</button></div>
  </form>
  <p class="small soft">Tự lưu trên máy này mỗi khi bạn gõ.</p>
 </section>
@@ -247,7 +250,10 @@ function norm(x){var o=blank();x=x||{};KEYS.forEach(function(k){if(typeof x[k]==
 function hm(){var x=new Date();return ('0'+x.getHours()).slice(-2)+':'+('0'+x.getMinutes()).slice(-2)}
 function drawDam(){var b=$('dam');b.textContent='';var a=d.bcs.filter(function(e){return e.dam});if(!a.length){b.appendChild(mk('p','small soft','Chưa tô đậm bối cảnh nào.'));return}a.forEach(function(e){b.appendChild(mk('p','',e.t+' · '+(e.bc||'(chưa ghi)')+(e.la?' → LÀ '+e.la:'')+(e.rv?' · '+e.rv:'')))})}
 function drawBcs(){var box=$('bcs');box.textContent='';d.bcs.forEach(function(e,i){var c=mk('div','bcx'+(e.dam?' on':'')),h=mk('div','bch');h.appendChild(mk('b','','BỐI CẢNH '+(i+1)+' · '+e.t));var s=mk('button','btn star',e.dam?'★ Đã tô đậm':'☆ Tô đậm');s.type='button';s.setAttribute('aria-pressed',e.dam);s.onclick=function(){e.dam=!e.dam;drawBcs();touch()};var x=mk('button','btn','Xoá');x.type='button';x.onclick=function(){if(!(e.bc||e.rv)||confirm('Xoá bối cảnh này?')){d.bcs.splice(i,1);drawBcs();touch()}};var g=mk('div','bar');g.appendChild(s);g.appendChild(x);h.appendChild(g);c.appendChild(h);
- [['bc','Bối cảnh','textarea','Ví dụ: Con làm đổ sữa đúng lúc mình đang vội.'],['la','Tôi chọn LÀ','input','Ví dụ: Bình an'],['rv','Review ngay','textarea','Ví dụ: Thở một hơi rồi cùng con lau. Nếu không nhớ chủ đích thì mình đã quát con.']].forEach(function(f){var w=mk('div','f'),id='bc'+i+f[0],l=mk('label','',f[1]);l.htmlFor=id;var el=mk(f[2]);if(f[2]==='input')el.type='text';el.id=id;el.placeholder=f[3];el.value=e[f[0]]||'';el.addEventListener('input',function(){e[f[0]]=el.value;touch();if(e.dam)drawDam()});w.appendChild(l);w.appendChild(el);c.appendChild(w)});box.appendChild(c)});drawDam()}
+ [['bc','Bối cảnh','textarea','Ví dụ: Con làm đổ sữa đúng lúc mình đang vội.'],['la','Tôi chọn LÀ','input','Ví dụ: Bình an'],['rv','Review ngay','textarea','Ví dụ: Thở một hơi rồi cùng con lau. Nếu không nhớ chủ đích thì mình đã quát con.']].forEach(function(f){var w=mk('div','f'),id='bc'+i+f[0],l=mk('label','',f[1]);l.htmlFor=id;var el=mk(f[2]);if(f[2]==='input')el.type='text';el.id=id;el.placeholder=f[3];el.value=e[f[0]]||'';el.addEventListener('input',function(){e[f[0]]=el.value;touch();if(e.dam)drawDam()});w.appendChild(l);w.appendChild(el);c.appendChild(w)});box.appendChild(c)});drawDam();drawNgay()}
+function autoNgay(){if(!d.bcs.length)return;var m=tkNorm(d.la),nho=0,thap=0,ks=[];d.bcs.forEach(function(e){var n=tkNorm(e.la);if(n){thap++;if(m&&n===m)nho++;else if(ks.indexOf(e.la.trim())<0)ks.push(e.la.trim())}});d.nho=nho;d.thap=thap;d.khac=ks.join(', ')}
+function drawNgay(){var b=$('tkngay');if(!b)return;b.textContent='';if(!d.bcs.length){b.appendChild(mk('p','small soft','Chưa ghi bối cảnh nào hôm nay. Trong ngày gặp chuyện thì bấm + BỐI CẢNH, tối app tự tổng kết.'));return}autoNgay();
+ b.appendChild(mk('p','','Hôm nay: '+d.bcs.length+' bối cảnh · nhớ chủ đích '+d.nho+' lần'+(d.la?' ('+d.la+')':'')));if(d.khac)b.appendChild(mk('p','','Phẩm chất khác đã hiện ra: '+d.khac))}
 
 function empty(x){return !x.nho&&!x.thap&&!x.bcs.length&&KEYS.every(function(k){return !x[k].trim()})}
 function mk(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e}
@@ -292,7 +298,7 @@ function pick(p){var old=find(d.la);if(!d.bang||(old&&d.bang===old.viec))d.bang=
 function hint(){var p=find(d.la),h=$('hint');h.hidden=!p;h.textContent='';if(p){h.appendChild(mk('p','',p.dinh_nghia));var u=mk('p','soft','Tiêu chuẩn: '+p.tieu_chuan.join(' · '));h.appendChild(u)}}
 function fill(){$('ngay').value=cur;KEYS.forEach(function(k){var e=$(EL[k]);if(e.value!==d[k])e.value=d[k]});$('nho').textContent=d.nho;$('thap').textContent=d.thap;$('cu').hidden=!(d.bc||d.chon||d.nhodau);$('mau').open=!d.la&&!d.bang&&!d.bcs.length;drawBcs();hint()}
 function save(){clearTimeout(timer);if(empty(d))delete S.days[cur];else S.days[cur]=Object.assign({},d);if(!ok){return}if(ghi())st('Đã lưu trên máy này · '+vn(cur));else st('Máy đầy hoặc trình duyệt chặn lưu. Hãy chép thành chữ để giữ lại.',true)}
-function touch(){st('Đang viết…');clearTimeout(timer);timer=setTimeout(save,400)}
+function touch(){autoNgay();drawNgay();st('Đang viết…');clearTimeout(timer);timer=setTimeout(save,400)}
 function open(day){if(timer)save();cur=day;d=norm(S.days[day]);st('');fill()}
 KEYS.forEach(function(k){$(EL[k]).addEventListener('input',function(){d[k]=this.value;if(k==='la')hint();touch()})});
 addEventListener('pagehide',function(){if(timer)save()});document.addEventListener('visibilitychange',function(){if(document.hidden&&timer)save()});
@@ -310,13 +316,15 @@ function tkKey(){return 'tk-'+tkKieu+'-'+tongKet({},tkKieu,0).from}
 function tkFill(){var o=tkGet(tkKey())||{};$('tkh').textContent='Cảm nhận '+tkW()[0];var e=$('tk_cam');if(document.activeElement!==e)e.value=typeof o.cam==='string'?o.cam:''}
 $('tk_cam').addEventListener('input',function(){var key=tkKey(),o=Object.assign({},tkGet(key)||{});o.cam=this.value;o.kieu=tkKieu;st('Đang viết…',false,'st3');clearTimeout(tkTimer);tkTimer=setTimeout(function(){tkSet(key,o)},900)});
 var micApi=null,micOn=false,rec=null;
-function micAdd(t){t=(t||'').trim();if(!t)return;var a=$('tk_cam');a.value=(a.value.trim()?a.value.trim()+' ':'')+t;a.dispatchEvent(new Event('input'))}
-function micUi(on){micOn=on;$('mic').textContent=on?'■ Dừng':'🎤 Bấm để nói';if(!on)$('micst').textContent=''}
-try{if(window.claude&&claude.use)claude.use('dictation').then(function(d){if(!d)return;micApi=d;d.onFinal(function(e){micAdd(e.text)});d.onPartial(function(e){$('micst').textContent=e.text});d.onState(function(e){micUi(e.state==='listening')})}).catch(function(){})}catch(e){}
-$('mic').onclick=function(){if(micApi){if(micOn){micApi.stop()}else{micApi.start().catch(function(er){$('micst').textContent=er&&er.code==='not_granted'?'Bạn chưa cho phép dùng micro. Có thể bấm micro trên bàn phím.':'Chưa bật được micro. Có thể bấm micro trên bàn phím.'})}return}
- var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('micst').textContent='Chạm vào ô chữ rồi bấm micro 🎤 trên bàn phím điện thoại để nói.';$('tk_cam').focus();return}
+function micAdd(t){t=(t||'').trim();if(!t)return;var a=$(micT);a.value=(a.value.trim()?a.value.trim()+' ':'')+t;a.dispatchEvent(new Event('input'))}
+var micT='tk_cam',micB='mic',micS='micst';
+function micUi(on){micOn=on;$(micB).textContent=on?'■ Dừng':'🎤 Bấm để nói';if(!on)$(micS).textContent=''}
+try{if(window.claude&&claude.use)claude.use('dictation').then(function(d){if(!d)return;micApi=d;d.onFinal(function(e){micAdd(e.text)});d.onPartial(function(e){$(micS).textContent=e.text});d.onState(function(e){micUi(e.state==='listening')})}).catch(function(){})}catch(e){}
+function micClick(){if(micApi){if(micOn){micApi.stop()}else{micApi.start().catch(function(er){$(micS).textContent=er&&er.code==='not_granted'?'Bạn chưa cho phép dùng micro. Có thể bấm micro trên bàn phím.':'Chưa bật được micro. Có thể bấm micro trên bàn phím.'})}return}
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$(micS).textContent='Chạm vào ô chữ rồi bấm micro 🎤 trên bàn phím điện thoại để nói.';$(micT).focus();return}
  if(micOn&&rec){rec.stop();return}
- try{rec=new SR();rec.lang='vi-VN';rec.interimResults=true;rec.continuous=true;rec.onresult=function(ev){var tam='';for(var i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal)micAdd(ev.results[i][0].transcript);else tam+=ev.results[i][0].transcript}$('micst').textContent=tam};rec.onend=function(){micUi(false)};rec.onerror=function(){micUi(false);$('micst').textContent='Trình duyệt chưa cho nghe. Chạm vào ô chữ rồi bấm micro 🎤 trên bàn phím.'};rec.start();micUi(true)}catch(e){$('micst').textContent='Chạm vào ô chữ rồi bấm micro 🎤 trên bàn phím điện thoại để nói.'}};
+ try{rec=new SR();rec.lang='vi-VN';rec.interimResults=true;rec.continuous=true;rec.onresult=function(ev){var tam='';for(var i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal)micAdd(ev.results[i][0].transcript);else tam+=ev.results[i][0].transcript}$(micS).textContent=tam};rec.onend=function(){micUi(false)};rec.onerror=function(){micUi(false);$(micS).textContent='Trình duyệt chưa cho nghe. Chạm vào ô chữ rồi bấm micro 🎤 trên bàn phím.'};rec.start();micUi(true)}catch(e){$(micS).textContent='Chạm vào ô chữ rồi bấm micro 🎤 trên bàn phím điện thoại để nói.'}}
+$('mic').onclick=function(){micT='tk_cam';micB='mic';micS='micst';micClick()};$('mic2').onclick=function(){micT='vui';micB='mic2';micS='micst2';micClick()};
 function tkGet(k){return S.tk[k]}
 function tkSet(k,o){S.tk[k]=o;var ok=ghi();st(ok?'Đã lưu trên máy này':'Chưa lưu được trên máy này',!ok,'st3')}
 
