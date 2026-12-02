@@ -389,12 +389,13 @@ function tuGoiY(){var k=tuKhung($('tu_ten').value),g=$('tu_goi');['goc','ngo','t
  $('tu_ten').addEventListener('input',tuGoiY);
  $('tu_dung').onclick=function(){var k=tuKhung($('tu_ten').value);if(!k)return;['goc','ngo','tien','trong','ngoai','dau'].forEach(function(f){var e=$('tu_'+f);if(!e.value.trim())e.value=k[f]});$('tu_ten').value=k.ten;$('tu_dau').dispatchEvent(new Event('input'));$('tu_goi').hidden=true}})();
 // Câu thần chú của tôi: mỗi người tự chọn 1–4 câu (cô, buổi 16: "mỗi người dính một cái câu khác nhau"). Chưa chọn thì hiện 4 câu gợi ý (Nga duyệt 02/12/2026).
-var THAN0=[{cau:'We are one: gia đình mình rộng bao nhiêu?',giai:'Để mở rộng tình yêu thương.'},{cau:'100% bối cảnh là cơ hội.',giai:'Để hiếu kỳ đón nhận và lên trình.'},{cau:'Lúc nào mình cũng đang LÀ một điều gì đó.',giai:'Để mỗi lúc chọn lại mình là ai.'},{cau:'Ai cũng có sự hợp lý của họ.',giai:'Để chuyển cảm xúc khó chịu khi thấy người kia “vô lý”.'}];
+var THAN0=[{cau:'We are one: gia đình mình rộng bao nhiêu?',giai:'Để mở rộng tình yêu thương.'},{cau:'100% bối cảnh là cơ hội.',giai:'Để hiếu kỳ đón nhận và lên trình.'},{cau:'Ai cũng có sự hợp lý của họ.',giai:'Để chuyển cảm xúc khó chịu khi thấy người kia “vô lý”.'},{cau:'Một phút trước đã là quá khứ.',giai:'Rút bài học rồi thôi, sống trọn hiện tại để tăng thể sáng.'}];
+var GIAI={};THAN0.concat([{cau:'Lúc nào mình cũng đang LÀ một điều gì đó.',giai:'Để mỗi lúc chọn lại mình là ai.'}]).forEach(function(x){GIAI[x.cau]=x.giai});
 function thanDs(){var o=tkGet('tk-than-chu');return o&&Array.isArray(o.items)?o.items.filter(function(x){return x&&typeof x.cau==='string'&&x.cau.trim()}):[]}
 function thanLuu(ds){tkSet('tk-than-chu',{items:ds});thanVe()}
 function thanVe(){var b=$('than'),ds=thanDs(),goi=!ds.length,l=goi?THAN0:ds;b.textContent='';
  b.appendChild(mk('p','lab','Gặp BỐI CẢNH nào cũng nhớ câu thần chú của tôi'));
- var ol=mk('ol');l.forEach(function(x){var li=mk('li','',x.cau);if(x.giai)li.appendChild(mk('span','giai',x.giai));ol.appendChild(li)});b.appendChild(ol);
+ var ol=mk('ol');l.forEach(function(x){var li=mk('li','',x.cau),gi=x.giai||GIAI[x.cau];if(gi)li.appendChild(mk('span','giai',gi));ol.appendChild(li)});b.appendChild(ol);
  var bar=mk('div','bar');
  var dang=!$('than_sua').hidden,s=mk('button','linkbtn',dang?'Thu gọn':'Đổi câu thần chú');s.type='button';s.onclick=function(){if(!$('than_sua').hidden){$('than_sua').hidden=true;thanVe()}else{thanMo();thanVe()}};bar.appendChild(s);b.appendChild(bar)}
 function thanMo(){var e=$('than_sua'),ds=thanDs(),co={};if(!ds.length)ds=THAN0.slice();ds.forEach(function(x){co[x.cau]=x});e.textContent='';e.hidden=false;
