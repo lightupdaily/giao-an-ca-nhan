@@ -180,7 +180,7 @@ textarea{resize:vertical;min-height:64px}
   </div>
   <p class="small soft"><b>Nguồn tham khảo:</b> được trích từ lớp Khoa học Tâm thức của cô Nhất Phương Hồng để thực hành và rèn luyện.</p>
  </div>
- <div class="block"><h2>Nhận thức dẫn đường</h2><p class="soft">Bốn câu trụ bao mọi bối cảnh: câu gốc vạn vật nhất thể, rồi ba hướng là chuyện xảy ra, chính mình và người khác. Mở “Câu nhánh” để xem các câu chi tiết hơn. Mỗi sáng chọn một câu đi cùng phẩm chất; nhấn vào câu để mở nghĩa, ngộ nhận, ví dụ cô kể và câu tự soi.</p><div id="nt"></div></div>
+ <div class="block"><h2>Nhận thức dẫn đường</h2><p class="soft">Bốn câu trụ bao mọi bối cảnh: câu gốc vạn vật nhất thể, rồi ba hướng là chuyện xảy ra, chính mình và người khác. Bấm câu hỏi dưới mỗi trụ để mở các câu sâu hơn. Mỗi sáng chọn một câu đi cùng phẩm chất; nhấn vào câu để mở nghĩa, ngộ nhận, ví dụ cô kể và câu tự soi.</p><div id="nt"></div></div>
  <div class="block"><h2>Phẩm chất để rèn</h2><p class="soft">Chân thật là nền. Tám phẩm chất trọng tâm để thực hành mỗi tuần một cái; kho ôn bài ở cuối. Nhấn vào tên để mở.</p><div id="pc"></div></div>
  <div class="block" id="tu"><h2>Tự định nghĩa một phẩm chất</h2><p class="soft">Sáu câu hỏi theo cách cô làm mẫu với chữ “dũng cảm” (23/11). Chưa chắc thì cứ viết bản đầu rồi sửa dần, cô dặn: “lúc bạn không biết thì bạn hãy bịa ra đi”. Viết tới đâu tự lưu tới đó; phẩm chất của bạn sẽ có trong danh sách “Hôm nay tôi LÀ”.</p>
   <div class="tuf"><p class="small soft">Khung: [Phẩm chất] là, khi gặp [trở ngại / bối cảnh], bên trong mình [giữ điều gì với chính mình]. Bên ngoài mình [làm hoặc từ chối điều gì cho người khác]. Không phải [ngộ nhận]. Dấu hiệu: [một việc đếm được].</p><p class="small kco"><b>Mẫu của cô:</b> Dũng cảm là, khi gặp trở ngại, bên trong mình dám sống nhất quán với giá trị của mình, kể cả từ chối điều vi phạm thân tâm trí. Bên ngoài mình dám lên tiếng để bảo vệ người khác, càng nhiều người càng tốt. Không phải đánh đấm hay liều. Dấu hiệu: hôm nay mình dám nói “không” với một việc trái giá trị của mình.</p>
@@ -409,11 +409,13 @@ function ntThe(x,tru){var dd=mk('details','pq nq'+(tru?' tru':'')),sm=mk('summar
  chonBtn(b,function(){var thay=d.nt&&d.nt!==x.cau;d.nt=x.cau;return thay});
  if(x.nguon_dn){var sd=mk('details','src');sd.appendChild(mk('summary','small','Nguồn từ lớp'));sd.appendChild(mk('p','small soft',x.nguon_dn));b.appendChild(sd)}
  dd.appendChild(b);return dd}
+// Lời mời mở câu nhánh, viết dạng câu hỏi cho tò mò (Nga góp ý 02/12/2026).
+var MOI={'Gốc · Vạn vật nhất thể':'Sống “tất cả là một” mỗi ngày trông ra sao?','Với chuyện xảy ra':'Chuyện khó đang cho mình điều gì?','Với chính mình':'Mình còn có thể LÀ gì nữa?','Với người khác':'Vì sao người kia lại làm vậy?'};
 // 4 trụ nổi lên, câu nhánh gập dưới mỗi trụ (Nga duyệt 02/12/2026).
 function drawNT(){var box=$('nt');box.textContent='';var co=NT.some(function(x){return x.tru===true}),nhom=[];
  NT.slice().sort(function(a,b){return a.so-b.so}).forEach(function(x){var g=nhom.filter(function(n){return n.ten===x.nhom})[0];if(!g){g={ten:x.nhom,tru:null,nhanh:[]};nhom.push(g)}if(co?x.tru:!g.tru)g.tru=x;else g.nhanh.push(x)});
  nhom.forEach(function(g){box.appendChild(mk('p','grp',g.ten));var grid=mk('div','pqs nqs');box.appendChild(grid);if(g.tru)grid.appendChild(ntThe(g.tru,true));
-  if(g.nhanh.length){var n=mk('details','nhanh');n.appendChild(mk('summary','','Câu nhánh ('+g.nhanh.length+')'));var gg=mk('div','pqs nqs');g.nhanh.forEach(function(x){gg.appendChild(ntThe(x,false))});n.appendChild(gg);grid.appendChild(n)}});
+  if(g.nhanh.length){var n=mk('details','nhanh');n.appendChild(mk('summary','',(MOI[g.ten]||'Mở thêm những điều sâu hơn')+' · '+g.nhanh.length+' câu'));var gg=mk('div','pqs nqs');g.nhanh.forEach(function(x){gg.appendChild(ntThe(x,false))});n.appendChild(gg);grid.appendChild(n)}});
  ntOpts()}
 function ntOpts(){var s=$('nt_pick');while(s.options.length>1)s.remove(1);s.querySelectorAll('optgroup').forEach(function(o){o.remove()});var gs={};
  NT.slice().sort(function(a,b){return a.so-b.so}).forEach(function(x){var g=gs[x.nhom];if(!g){g=document.createElement('optgroup');g.label=x.nhom;gs[x.nhom]=g;s.appendChild(g)}var o=mk('option','',(x.tru?'★ ':'')+x.cau);o.value=x.cau;g.appendChild(o)})}
