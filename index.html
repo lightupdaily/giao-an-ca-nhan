@@ -331,6 +331,8 @@ function st(m,bad,id){var e=$(id||'st');e.textContent=m;e.className='st'+(bad?' 
 function doc(){try{var r=localStorage.getItem(KHO);if(r){var o=JSON.parse(r);S.ten=typeof o.ten==='string'?o.ten:'';S.tk=(o.tk&&typeof o.tk==='object')?o.tk:{};S.saoluu=typeof o.saoluu==='string'?o.saoluu:'';S.days={};Object.keys(o.days||{}).forEach(function(k){if(/^\d{4}-\d\d-\d\d$/.test(k))S.days[k]=norm(o.days[k])});return true}return false}catch(e){ok=false;return false}}
 function ghi(){try{localStorage.setItem(KHO,JSON.stringify(S));return true}catch(e){return false}}
 var coSan=doc();
+// Xin trình duyệt giữ dữ liệu lâu dài, không tự dọn khi máy đầy (02/12/2026).
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
 if(!ok){st('Trình duyệt này đang chặn lưu (có thể do chế độ ẩn danh). Bạn vẫn viết được, nhưng đóng trang là mất. Hãy chép thành chữ trước khi đóng.',true)}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 function chao(){$('tieude').textContent=S.ten?'Giáo án của '+S.ten:'Giáo án cá nhân'}
