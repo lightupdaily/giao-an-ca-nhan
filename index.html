@@ -199,7 +199,7 @@ textarea{resize:vertical;min-height:64px}
    </details>
    <div class="f"><label for="vui">Tối nay: Tôi vui vì…</label><p class="small soft">Gợi ý: hôm nay mình làm được điều gì, cảm nhận trong lòng ra sao.</p><div class="bar"><button class="btn sun" id="mic2" type="button">🎤 Bấm để nói</button><span class="small soft" id="micst2" aria-live="polite"></span></div><textarea id="vui" rows="4" data-k="vui" placeholder="Ví dụ: Tôi vui vì sáng nay đã hỏi con lo điều gì thay vì giục, con kể hết và hai mẹ con cùng hiểu lại chữ bị chê. Lòng mình thấy ấm."></textarea><p class="luong">…và niềm vui đó là <b>phần thưởng trong lương tâm</b>.</p><button class="btn" id="mkThiep" type="button">🎴 Tạo thiệp hôm nay</button></div>
   </div>
-  <div class="bar"><button class="linkbtn" id="copy" type="button">Sao chép để gửi</button></div>
+  <div class="bar"><button class="linkbtn" id="copy" type="button">Sao chép câu chuyện hôm nay</button></div>
  </form>
  <p class="small soft">Không cần bấm lưu: app tự lưu trên máy này mỗi khi bạn gõ.</p>
 </section>
@@ -319,7 +319,7 @@ $('la_pick').onchange=function(){if(this.value){var p=find(this.value);if(p)pick
 document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){var k=b.dataset.c;d[k]=Math.max(0,d[k]+Number(b.dataset.d));fill();touch()}});
 $('form').onsubmit=function(e){e.preventDefault();save()};
 $('prev').onclick=function(){open(shift(cur,-1))};$('next').onclick=function(){open(shift(cur,1))};$('ngay').onchange=function(){if(this.value)open(this.value);else this.value=cur};
-$('copy').onclick=function(){var t='GIÁO ÁN CÁ NHÂN '+vn(cur)+'\n\nSÁNG\n1. Nhận thức dẫn đường: '+d.nt+'\n2. Hôm nay tôi LÀ: '+d.la+'\n3. Tôi biểu hiện bằng: '+d.bang+'\n\nTRONG NGÀY'+d.bcs.map(function(e,i){return '\nBỐI CẢNH '+(i+1)+' ('+e.t+')'+(e.dam?' ★':'')+': '+e.bc+' → LÀ '+e.la+'. Review: '+e.rv}).join('')+'\n\nTỐI\n4. Nhớ chủ đích '+d.nho+' lần, thắp đèn '+d.thap+' lần. Phẩm chất khác: '+d.khac+(d.bc?'\nBối cảnh đáng nhớ nhất: '+d.bc+'\nTôi đã chọn: '+d.chon+'\nNhờ: '+d.nhodau:'')+'\n6. Tôi vui vì làm được: '+d.vui+', và niềm vui đó là phần thưởng trong lương tâm.';
+$('copy').onclick=function(){var D=TKD(),L=['#Ngày '+Math.max(1,soNgay(D,cur))+' · Giáo án cá nhân · '+vn(cur)];if(d.nt)L.push('Nhận thức dẫn đường: '+d.nt);if(d.la)L.push('Hôm nay tôi chọn LÀ '+d.la+(d.bang?', biểu hiện bằng: '+d.bang.replace(/\.$/,''):'')+'.');d.bcs.forEach(function(e){if(!e.bc)return;L.push((e.dam?'★ ':'')+'Lúc '+e.t+', '+(e.bc.charAt(0).toLowerCase()+e.bc.slice(1)).replace(/\.$/,'')+'.'+(e.la?' Tôi chọn LÀ '+e.la+'.':'')+(e.rv?' '+e.rv:''))});if(d.bc)L.push(d.bc+(d.chon?' Tôi đã chọn: '+d.chon:''));if(d.vui)L.push('Tôi vui vì '+d.vui.replace(/^tôi vui vì\s*/i,'').replace(/\.$/,'')+', và niềm vui đó là phần thưởng trong lương tâm.');var t=L.join('\n\n');
  try{navigator.clipboard.writeText(t).then(function(){st('Đã chép, dán vào Zalo hay ghi chú đều được')},function(){st('Trình duyệt chưa cho chép',true)})}catch(e){st('Trình duyệt chưa cho chép',true)}};
 var tkKieu='tuan';
 function TKD(){var o=Object.assign({},S.days);if(!empty(d))o[cur]=d;return o}
