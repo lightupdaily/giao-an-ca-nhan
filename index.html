@@ -375,8 +375,8 @@ var thiepLoai='ngay';
 function moThiep(loai){thiepLoai=loai;var dl=$('thiep');veLai();if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
 function vuiGon(s){s=(s||'').trim().replace(/^tôi vui,?\s*vì\s*/i,'').replace(/[.。]+$/,'');return s?s.charAt(0).toLowerCase()+s.slice(1):''}
 function veLai(){var D=TKD(),c,M='italic 38px Georgia,serif';
- if(thiepLoai==='ngay'){var v=vuiGon(d.vui),dong=v?[['Tôi vui vì '+v+',',M,'#33283f',4]]:[];var dem={};d.bcs.forEach(function(e){var n=(e.la||'').trim();if(n)dem[n]=(dem[n]||0)+1});var chinh=(d.la||'').trim()||Object.keys(dem).sort(function(a,b){return dem[b]-dem[a]})[0]||'';var them=Object.keys(dem).filter(function(n){return tkNorm(n)!==tkNorm(chinh)});
-  c=veThiep({tren:'#Ngày '+Math.max(1,soNgay(D,cur)),ten:TEN(),nhanTruoc:'hôm nay đã sống phẩm chất',nhan:chinh||'…',them:them,dong:dong,vui:!!v,duoi:vn(cur)+' · Giáo án cá nhân'})}
+ if(thiepLoai==='ngay'){var nt=(d.nt||'').trim().replace(/[.。]+$/,''),v=!!nt,dong=nt?[['Tôi vui vì đã nhận ra','32px system-ui,sans-serif','#665a73',1],['“'+nt+'”',M,'#33283f',3]]:[];var dem={};d.bcs.forEach(function(e){var n=(e.la||'').trim();if(n)dem[n]=(dem[n]||0)+1});var chinh=(d.la||'').trim()||Object.keys(dem).sort(function(a,b){return dem[b]-dem[a]})[0]||'';var them=Object.keys(dem).filter(function(n){return tkNorm(n)!==tkNorm(chinh)});
+  c=veThiep({tren:'#Ngày '+Math.max(1,soNgay(D,cur)),ten:TEN(),nhanTruoc:'hôm nay đã sống phẩm chất',nhan:chinh||'…',them:them,dong:dong,vui:v,duoi:vn(cur)+' · Giáo án cá nhân'})}
  else{var r=tongKet(D,tkKieu,tkOff),top=Object.keys(r.la).sort(function(a,b){return r.la[b]-r.la[a]})[0],tk=tkGet(tkKey())||{},dong=[[r.ngay+' ngày giữ giáo án · '+r.dam+' lần tô đậm','600 32px system-ui,sans-serif','#4f6649',1]];
   var ten={tuan:'Tuần',thang:'Tháng',nam:'Năm'}[tkKieu];c=veThiep({tren:ten+' '+vn(r.from)+' – '+vn(r.to),ten:TEN(),nhanTruoc:'đã rèn nhiều nhất phẩm chất',nhan:top||'…',dong:dong,duoi:'Giáo án cá nhân'})}
  $('th_img').src=c.toDataURL('image/png');$('th_img').dataset.ten=(thiepLoai==='ngay'?'thiep-'+cur:'thiep-'+tkKieu+'-'+tongKet({},tkKieu,tkOff).from)+'.png'}
