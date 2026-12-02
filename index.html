@@ -237,7 +237,7 @@ textarea{resize:vertical;min-height:64px}
 <p class="small soft">Hiểu người khác không có nghĩa là chịu đựng bạo hành; đau ốm thì vẫn đi khám.</p>
 <dialog id="thiep" class="thiep"><div class="block"><h3>Thiệp của bạn</h3>
  <div id="th_chon" class="f"><label for="th_dam">Khoảnh khắc tô đậm đưa vào thiệp</label><select id="th_dam"></select></div>
- <label class="small"><input type="checkbox" id="th_vui" checked> Đưa câu “Tôi vui vì…” / cảm nhận vào thiệp</label>
+ <label class="small"><input type="checkbox" id="th_vui"> Thêm câu “Tôi vui vì…” / cảm nhận</label>
  <img id="th_img" alt="Thiệp giáo án cá nhân" style="width:100%;border-radius:12px;border:1px solid var(--line)">
  <p class="small soft">Điện thoại: chọn Zalo, Facebook hoặc Lưu ảnh. Máy tính: ảnh tự tải về.</p>
  <div class="bar"><button class="btn sun" id="th_chia" type="button">Lưu và chia sẻ</button><button class="btn" id="th_dong" type="button">Đóng</button></div></div></dialog>
@@ -355,31 +355,34 @@ function veDen(x,cx,top){/* Một ngọn đèn sáng lên trước, ánh sáng l
  x.fillStyle='#fffaf0';x.strokeStyle='#33283f';x.lineWidth=4;x.beginPath();x.rect(lx-16,ly,32,62);x.fill();x.stroke();
  var fl=x.createLinearGradient(lx,ly-50,lx,ly+4);fl.addColorStop(0,'#ffd51e');fl.addColorStop(1,'#f08a24');x.fillStyle=fl;x.beginPath();x.moveTo(lx,ly-50);x.bezierCurveTo(lx+17,ly-22,lx+16,ly+2,lx,ly+4);x.bezierCurveTo(lx-16,ly+2,lx-17,ly-22,lx,ly-50);x.fill();
  x.restore();return top+H}
-function veThiep(o){var y0=veThiep1(o,2000,true,0),H=Math.max(1080,Math.min(1350,y0+170));return veThiep1(o,H,false,Math.max(0,(H-(y0+170))/2))}
+function veThiep(o){var y0=veThiep1(o,2000,true,0),H=Math.max(1080,Math.min(1350,y0+150));return veThiep1(o,H,false,Math.max(0,(H-(y0+150))/2))}
 function veThiep1(o,H,doThu,lech){var W=1080,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fff6cf');g.addColorStop(1,'#ece4f4');x.fillStyle=g;x.fillRect(0,0,W,H);
  function rr(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
  x.lineWidth=10;x.strokeStyle='#4f3f63';rr(40,40,W-80,H-80,40);x.stroke();x.lineWidth=4;x.strokeStyle='#7c678e';rr(64,64,W-128,H-128,30);x.stroke();
- x.textAlign='center';var y=110+(lech||0);y=veDen(x,W/2,y)+50;x.textAlign='center';x.fillStyle='#4f3f63';x.font='italic 36px Georgia,serif';x.fillText('Đừng chửi bóng tối, hãy thắp sáng.',W/2,y);y+=40;x.fillStyle='#665a73';x.font='26px system-ui,sans-serif';x.fillText('cô Nhất Phương Hồng',W/2,y);y+=60;
- x.fillStyle='#4f6649';x.font='600 40px system-ui,sans-serif';x.fillText(o.tren,W/2,y);y+=60;
- if(o.ten){x.fillStyle='#665a73';x.font='34px system-ui,sans-serif';x.fillText('trao cho',W/2,y);y+=100;x.fillStyle='#4f3f63';x.font='bold 96px Georgia,serif';x.fillText(o.ten,W/2,y);var tw=Math.min(x.measureText(o.ten).width,800);x.fillStyle='#ffd51e';x.fillRect(W/2-tw/2,y+18,tw,12);y+=90}
- if(o.nhan){x.fillStyle='#33283f';x.font='36px system-ui,sans-serif';x.fillText(o.nhanTruoc||'',W/2,y);y+=70;x.font='bold 48px system-ui,sans-serif';var bw=x.measureText(o.nhan).width+80;x.fillStyle='#ffd51e';rr(W/2-bw/2,y-52,bw,76,38);x.fill();x.fillStyle='#4f3f63';x.fillText(o.nhan,W/2,y);y+=90}
- x.font='36px system-ui,sans-serif';
- function wrap(t,font,color,max){x.font=font;x.fillStyle=color;var ws=t.split(' '),l='',ls=[];ws.forEach(function(w){var s=l?l+' '+w:w;if(x.measureText(s).width>820){ls.push(l);l=w}else l=s});if(l)ls.push(l);ls.slice(0,max).forEach(function(s,i){x.fillText(i===max-1&&ls.length>max?s+'…':s,W/2,y);y+=52});y+=24}
- (o.dong||[]).forEach(function(d){if(d&&(doThu||y<H-150))wrap(d[0],d[1]||'36px system-ui,sans-serif',d[2]||'#33283f',d[3]||4)});
- if(doThu)return y;x.fillStyle='#665a73';x.font='30px system-ui,sans-serif';x.fillText(o.duoi,W/2,H-110);
- if(HIEN_LINK){x.fillStyle='#665a73';x.font='24px system-ui,sans-serif';x.fillText('lightupdaily.github.io/giao-an-ca-nhan',W/2,H-58)}
+ var y=110+(lech||0);y=veDen(x,W/2,y)+70;x.textAlign='center';
+ x.fillStyle='#4f6649';x.font='600 40px system-ui,sans-serif';x.fillText(o.tren,W/2,y);y+=62;
+ if(o.ten){x.fillStyle='#665a73';x.font='32px system-ui,sans-serif';x.fillText('trao cho',W/2,y);y+=92;x.fillStyle='#4f3f63';x.font='bold 88px Georgia,serif';x.fillText(o.ten,W/2,y);y+=66}
+ x.fillStyle='#665a73';x.font='32px system-ui,sans-serif';x.fillText(o.nhanTruoc,W/2,y);y+=110;
+ var fs=118;x.font='bold '+fs+'px Georgia,serif';while(x.measureText(o.nhan).width>860&&fs>60){fs-=6;x.font='bold '+fs+'px Georgia,serif'}
+ var tw=x.measureText(o.nhan).width;x.fillStyle='#ffd51e';x.fillRect(W/2-tw/2-10,y-fs*0.28,tw+20,fs*0.32);x.fillStyle='#4f3f63';x.fillText(o.nhan,W/2,y);y+=74;
+ function wrap(t,font,color,max){x.font=font;x.fillStyle=color;var ws=t.split(' '),l='',ls=[];ws.forEach(function(w){var s=l?l+' '+w:w;if(x.measureText(s).width>820){ls.push(l);l=w}else l=s});if(l)ls.push(l);ls.slice(0,max).forEach(function(s,i){x.fillText(i===max-1&&ls.length>max?s+'…':s,W/2,y);y+=50});y+=16}
+ (o.dong||[]).forEach(function(d){if(d&&d[0])wrap(d[0],d[1],d[2],d[3])});
+ x.fillStyle='#b8860b';x.font='600 36px system-ui,sans-serif';x.fillText('Phần thưởng trong lương tâm',W/2,y+6);y+=50;
+ if(doThu)return y;
+ x.fillStyle='#665a73';x.font='28px system-ui,sans-serif';x.fillText(o.duoi,W/2,H-100);
+ if(HIEN_LINK){x.font='24px system-ui,sans-serif';x.fillText('lightupdaily.github.io/giao-an-ca-nhan',W/2,H-64)}
  return c}
 var thiepLoai='ngay';
-function moThiep(loai){thiepLoai=loai;var dl=$('thiep');var s=$('th_dam');s.textContent='';var D=TKD();
+function moThiep(loai){thiepLoai=loai;var dl=$('thiep');var s=$('th_dam');s.textContent='';
  if(loai==='ngay'){$('th_chon').hidden=false;s.appendChild(mk('option','','Không đưa khoảnh khắc nào'));s.options[0].value='';d.bcs.filter(function(e){return e.dam}).forEach(function(e,i){var op=mk('option','',e.t+' · '+(e.bc||'').slice(0,50));op.value=String(d.bcs.indexOf(e));s.appendChild(op);if(i===0)op.selected=true})}else $('th_chon').hidden=true;
  veLai();if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
-function veLai(){var D=TKD(),c;
- if(thiepLoai==='ngay'){var i=$('th_dam').value,e=i!==''?d.bcs[+i]:null,dong=[];if(e)dong.push(['★ '+(e.bc||'')+(e.la?' → LÀ '+e.la:''),'italic 38px Georgia,serif','#33283f',4]);if($('th_vui').checked&&d.vui)dong.push(['Tôi vui vì '+d.vui.replace(/^tôi vui vì\s*/i,''),'36px system-ui,sans-serif','#33283f',5]);dong.push(['…và niềm vui đó là phần thưởng trong lương tâm.','600 34px system-ui,sans-serif','#4f3f63',2]);
-  c=veThiep({tren:'#Ngày '+Math.max(1,soNgay(D,cur))+' · Giáo án cá nhân',ten:TEN(),nhanTruoc:'Hôm nay tôi LÀ',nhan:d.la||'…',dong:dong,duoi:vn(cur)})}
- else{var r=tongKet(D,tkKieu,tkOff),tt=PC.filter(function(p){return p.nhom==='Năng lực tương lai'||p.nhom==='Phẩm chất châu ngọc'}),da=tt.filter(function(p){return r.la[p.ten]||r.hien[p.ten]}).length,top=Object.keys(r.la).sort(function(a,b){return r.la[b]-r.la[a]})[0],tk=tkGet(tkKey())||{},dong=[[r.ngay+' ngày giữ giáo án · '+r.dam+' lần tô đậm · '+da+'/'+tt.length+' phẩm chất trọng tâm','600 34px system-ui,sans-serif','#4f6649',2]];
-  if(tk.dep)dong.push(['★ '+tk.dep.replace(/^\d{4}-\d\d-\d\d \d\d:\d\d /,''),'italic 38px Georgia,serif','#33283f',3]);if($('th_vui').checked&&tk.cam)dong.push([tk.cam,'34px system-ui,sans-serif','#33283f',5]);dong.push(['…và niềm vui đó là phần thưởng trong lương tâm.','600 34px system-ui,sans-serif','#4f3f63',2]);
-  var ten={tuan:'Tuần',thang:'Tháng',nam:'Năm'}[tkKieu];c=veThiep({tren:ten+' '+vn(r.from)+' – '+vn(r.to)+' · Giáo án cá nhân',ten:TEN(),nhanTruoc:'Phẩm chất rèn nhiều nhất',nhan:top||'…',dong:dong,duoi:''})}
+function veLai(){var D=TKD(),c,M='italic 36px Georgia,serif',T='34px system-ui,sans-serif';
+ if(thiepLoai==='ngay'){var i=$('th_dam').value,e=i!==''?d.bcs[+i]:null,dong=[];if(e&&e.bc)dong.push(['★ '+e.bc,M,'#33283f',3]);if($('th_vui').checked&&d.vui)dong.push(['Tôi vui vì '+d.vui.replace(/^tôi vui vì\s*/i,''),T,'#33283f',4]);
+  c=veThiep({tren:'#Ngày '+Math.max(1,soNgay(D,cur)),ten:TEN(),nhanTruoc:'hôm nay đã sống phẩm chất',nhan:d.la||'…',dong:dong,duoi:vn(cur)+' · Giáo án cá nhân'})}
+ else{var r=tongKet(D,tkKieu,tkOff),top=Object.keys(r.la).sort(function(a,b){return r.la[b]-r.la[a]})[0],tk=tkGet(tkKey())||{},dong=[[r.ngay+' ngày · '+r.dam+' lần tô đậm','600 32px system-ui,sans-serif','#4f6649',1]];
+  if(tk.dep)dong.push(['★ '+tk.dep.replace(/^\d{4}-\d\d-\d\d \d\d:\d\d /,''),M,'#33283f',3]);if($('th_vui').checked&&tk.cam)dong.push([tk.cam,T,'#33283f',4]);
+  var ten={tuan:'Tuần',thang:'Tháng',nam:'Năm'}[tkKieu];c=veThiep({tren:ten+' '+vn(r.from)+' – '+vn(r.to),ten:TEN(),nhanTruoc:'đã rèn nhiều nhất phẩm chất',nhan:top||'…',dong:dong,duoi:'Giáo án cá nhân'})}
  $('th_img').src=c.toDataURL('image/png');$('th_img').dataset.ten=(thiepLoai==='ngay'?'thiep-'+cur:'thiep-'+tkKieu+'-'+tongKet({},tkKieu,tkOff).from)+'.png'}
 function dataBlob(u){var b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/png'})}
 $('th_dam').onchange=veLai;$('th_vui').onchange=veLai;$('th_dong').onclick=function(){var dl=$('thiep');if(dl.close)dl.close();else dl.removeAttribute('open')};
