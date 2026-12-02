@@ -94,6 +94,7 @@ textarea{resize:vertical;min-height:64px}
 .pq>summary::after{content:"+";font:600 20px var(--body);color:var(--moss)}
 .pq[open]{grid-column:1/-1;border-color:var(--accent)}
 .pq[open]>summary::after{content:"−"}
+.tuf{display:grid;gap:10px;margin-top:8px}#tu_ds{margin-top:12px}
 .pqb{display:grid;gap:12px;padding:0 16px 16px;font-size:15px}
 .pqb ul{margin:0;padding-left:18px;display:grid;gap:5px}
 .pqb .dn{font-size:17px}
@@ -176,6 +177,20 @@ textarea{resize:vertical;min-height:64px}
  </div>
  <div class="block"><h2>Nhận thức dẫn đường</h2><p class="soft">Mỗi sáng chọn một câu đi cùng phẩm chất. Nhấn vào câu để mở nghĩa, ngộ nhận, ví dụ cô kể và câu tự soi.</p><div id="nt"></div></div>
  <div class="block"><h2>Phẩm chất để rèn</h2><p class="soft">Chân thật là nền. Tám phẩm chất trọng tâm để thực hành mỗi tuần một cái; kho ôn bài ở cuối. Nhấn vào tên để mở.</p><div id="pc"></div></div>
+ <div class="block" id="tu"><h2>Tự định nghĩa một phẩm chất</h2><p class="soft">Sáu câu hỏi theo cách cô làm mẫu với chữ “dũng cảm” (23/11). Chưa chắc thì cứ viết bản đầu rồi sửa dần, cô dặn: “lúc bạn không biết thì bạn hãy bịa ra đi”. Viết tới đâu tự lưu tới đó; phẩm chất của bạn sẽ có trong danh sách “Hôm nay tôi LÀ”.</p>
+  <div class="tuf">
+   <div class="f"><label for="tu_ten">Phẩm chất</label><input type="text" id="tu_ten" placeholder="Ví dụ (cô làm mẫu): Dũng cảm" autocomplete="off"></div>
+   <div class="f"><label for="tu_goc">1. Đi từ gốc nào?</label><input type="text" id="tu_goc" placeholder="Ví dụ: từ bi; tất cả là một" autocomplete="off"></div>
+   <div class="f"><label for="tu_ngo">2. Không phải là… (ngộ nhận)</label><input type="text" id="tu_ngo" placeholder="Ví dụ: đánh đấm, liều mạng" autocomplete="off"></div>
+   <div class="f"><label for="tu_tien">3. Khi nào cần? Khi gặp…</label><input type="text" id="tu_tien" placeholder="Ví dụ: một trở ngại lớn hơn mình" autocomplete="off"></div>
+   <div class="f"><label for="tu_trong">4. Bên trong, với chính mình, mình…</label><textarea id="tu_trong" rows="2" placeholder="Ví dụ: dám sống nhất quán với giá trị của mình, kể cả từ chối điều vi phạm thân tâm trí"></textarea></div>
+   <div class="f"><label for="tu_ngoai">5. Bên ngoài, với người khác, mình…</label><textarea id="tu_ngoai" rows="2" placeholder="Ví dụ: dám lên tiếng bảo vệ người khác, càng nhiều người càng tốt"></textarea></div>
+   <div class="f"><label for="tu_dau">6. Dấu hiệu đếm được</label><input type="text" id="tu_dau" placeholder="Ví dụ: hôm nay dám nói “không” với một việc trái giá trị của mình" autocomplete="off"></div>
+   <p class="lab">Câu định nghĩa của bạn</p><p class="dn" id="tu_cau">Điền các ô trên, câu sẽ hiện ở đây.</p>
+   <div class="bar"><button class="btn" id="tu_moi" type="button">+ Viết phẩm chất mới</button><span class="small soft" id="tu_st"></span></div>
+  </div>
+  <div class="pqs" id="tu_ds"></div>
+ </div>
 </section>
 
 <section class="view" id="v2" role="tabpanel" aria-labelledby="t2" hidden>
@@ -312,7 +327,7 @@ function go(h){if(location.hash.slice(1)!==h)location.hash=h;show(h);scrollTo(0,
 $('t1').onclick=function(){go('pham-chat')};$('t2').onclick=function(){go('giao-an')};$('t3').onclick=function(){go('hanh-trinh')};$('t4').onclick=function(){go('huong-dan')};
 $('addbc').onclick=function(){d.bcs.push({t:hm(),bc:'',la:d.la,rv:'',dam:false});drawBcs();touch();var a=document.querySelectorAll('.bcx textarea');if(a.length>1)a[a.length-2].focus()};
 addEventListener('hashchange',function(){show(location.hash.slice(1))});
-function find(t){t=(t||'').toLowerCase().replace(/^người /,'').trim();return PC.filter(function(p){return p.ten.toLowerCase()===t})[0]}
+function find(t){t=(t||'').toLowerCase().replace(/^người /,'').trim();return PC.concat(TU).filter(function(p){return p.ten.toLowerCase()===t})[0]}
 function drawPC(){var box=$('pc');box.textContent='';var g=null,grid=null,host=box,kho=null;PC.forEach(function(p){if(p.nhom!==g){g=p.nhom;var isK=g.indexOf('Kho ôn bài')===0;if(isK&&!kho){kho=mk('details','kho');kho.appendChild(mk('summary','','Kho ôn bài: các phẩm chất khác cô đã dạy'));box.appendChild(kho);host=kho}var box_h=mk('p','grp',isK?g.replace('Kho ôn bài · ',''):g);host.appendChild(box_h);grid=mk('div','pqs');host.appendChild(grid)}
  var n=NT.filter(function(x){return x.so===p.nhan_thuc})[0],dd=mk('details','pq'),sm=mk('summary','',p.ten),b=mk('div','pqb');dd.appendChild(sm);
  b.appendChild(mk('p','dn',p.dinh_nghia));
@@ -323,8 +338,27 @@ function drawPC(){var box=$('pc');box.textContent='';var g=null,grid=null,host=b
  chonBtn(b,function(){var thay=d.la&&d.la!==p.ten;pick(p);if(!d.nt&&n)d.nt=n.cau;return thay});
  if(p.goc||p.nguon_dn){var sd=mk('details','src');sd.appendChild(mk('summary','small','Gốc và nguồn từ lớp'));if(p.goc)sd.appendChild(mk('p','small','Đi từ định nghĩa gốc: '+p.goc));if(p.nguon_dn)sd.appendChild(mk('p','small soft',p.nguon_dn));b.appendChild(sd)}
  dd.appendChild(b);grid.appendChild(dd)});
- opts('la_pick',PC,function(p){return p.ten})}
+ tuOpts()}
 function byG(a){var o=['Quy luật nền'];a.forEach(function(x){if(o.indexOf(x.nhom)<0)o.push(x.nhom)});return a.slice().sort(function(x,y){return o.indexOf(x.nhom)-o.indexOf(y.nhom)||x.so-y.so})}
+// Tự định nghĩa phẩm chất: 6 bước cô làm mẫu với "dũng cảm" (23/11/2026). Lưu ở khoá tk-tu-dinh-nghia (Nga duyệt 02/12/2026).
+var TU=[],tuI=-1,tuT=null,TUK=['ten','goc','ngo','tien','trong','ngoai','dau'];
+function tuGon(s){return String(s||'').trim().replace(/[.。\s]+$/,'')}
+function tuCau(o){var t=tuGon(o.ten)||'Phẩm chất này',p=[];if(tuGon(o.tien))p.push('khi gặp '+tuGon(o.tien));if(tuGon(o.trong))p.push('bên trong mình '+tuGon(o.trong));if(tuGon(o.ngoai))p.push('bên ngoài mình '+tuGon(o.ngoai));
+ var s=t+' là'+(p.length?' '+p.join('; '):'…')+'.';if(tuGon(o.goc))s+=' Đi từ gốc: '+tuGon(o.goc)+'.';if(tuGon(o.ngo))s+=' Không phải '+tuGon(o.ngo)+'.';if(tuGon(o.dau))s+=' Dấu hiệu: '+tuGon(o.dau)+'.';return s}
+function tuForm(){var o={};TUK.forEach(function(k){o[k]=$('tu_'+k).value});return o}
+function tuDien(o){TUK.forEach(function(k){$('tu_'+k).value=(o&&o[k])||''});$('tu_cau').textContent=o&&o.ten?tuCau(o):'Điền các ô trên, câu sẽ hiện ở đây.'}
+function tuOpts(){opts('la_pick',PC.concat(TU.filter(function(o){return tuGon(o.ten)})),function(p){return p.ten})}
+function tuLuu(){tkSet('tk-tu-dinh-nghia',{items:TU});$('tu_st').textContent='Đã tự lưu · '+hm()}
+function tuVe(){var box=$('tu_ds');box.textContent='';TU.forEach(function(o,i){if(!tuGon(o.ten))return;var dd=mk('details','pq'),b=mk('div','pqb');dd.appendChild(mk('summary','',tuGon(o.ten)+' · của tôi'));b.appendChild(mk('p','dn',tuCau(o)));
+  chonBtn(b,function(){var thay=d.la&&d.la!==tuGon(o.ten);pick({ten:tuGon(o.ten),viec:tuGon(o.dau)});return thay});
+  var bar=mk('div','bar'),s=mk('button','btn','Sửa'),x=mk('button','btn','Xoá');s.type=x.type='button';
+  s.onclick=function(){tuI=i;tuDien(o);$('tu').scrollIntoView({behavior:'smooth'})};
+  x.onclick=function(){if(!confirm('Xoá phẩm chất “'+tuGon(o.ten)+'”? Các ngày đã chọn vẫn giữ chữ này.'))return;TU.splice(i,1);if(tuI===i){tuI=-1;tuDien(null)}else if(tuI>i)tuI--;tuLuu();tuVe();tuOpts()};
+  bar.appendChild(s);bar.appendChild(x);b.appendChild(bar);dd.appendChild(b);box.appendChild(dd)})}
+function tuNap(){var o=tkGet('tk-tu-dinh-nghia');TU=(o&&Array.isArray(o.items))?o.items.filter(function(x){return x&&typeof x==='object'}).map(function(x){var y={};TUK.forEach(function(k){y[k]=typeof x[k]==='string'?x[k]:''});return y}):[];if(tuI>=TU.length)tuI=-1;tuVe();tuOpts()}
+TUK.forEach(function(k){$('tu_'+k).addEventListener('input',function(){var o=tuForm();$('tu_cau').textContent=tuGon(o.ten)?tuCau(o):'Điền các ô trên, câu sẽ hiện ở đây.';if(!tuGon(o.ten))return;
+ if(tuI<0){TU.push(o);tuI=TU.length-1}else TU[tuI]=o;$('tu_st').textContent='Đang viết…';clearTimeout(tuT);tuT=setTimeout(function(){tuLuu();tuVe();tuOpts()},700)})});
+$('tu_moi').onclick=function(){clearTimeout(tuT);if(tuI>=0)tuLuu();tuI=-1;tuDien(null);tuVe();tuOpts();$('tu_ten').focus()};
 // Nút "Chọn cho hôm nay" trong thẻ: điền vào giáo án HÔM NAY, ở yên chỗ đang đọc (Nga duyệt 02/12/2026).
 function chonBtn(b,lam){var k=mk('button','btn sun','Chọn cho hôm nay'),ok=mk('p','small');k.type='button';ok.hidden=true;
  k.onclick=function(){Promise.resolve(open(iso(new Date()))).then(function(){var thay=lam();fill();touch();k.textContent='✓ Đã chọn cho hôm nay';ok.textContent=thay?'Đã thay câu cũ. ':'';
@@ -475,7 +509,7 @@ $('nhap').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var
 var hoiCai=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();hoiCai=e;$('cai').classList.remove('hide')});
 $('cai').onclick=function(){if(hoiCai){hoiCai.prompt();hoiCai=null;$('cai').classList.add('hide')}};
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('caidat').classList.add('hide');
-drawPC();drawNT();d=norm(S.days[cur]);fill();show(location.hash.slice(1)||(coSan?'giao-an':'pham-chat'));
+drawPC();drawNT();tuNap();d=norm(S.days[cur]);fill();show(location.hash.slice(1)||(coSan?'giao-an':'pham-chat'));
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 </script>
