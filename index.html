@@ -57,6 +57,7 @@ textarea{resize:vertical;min-height:64px}
 .cnt{display:flex;align-items:center;gap:10px}
 .cnt button{width:46px;height:46px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:22px;cursor:pointer}
 .cnt output{font-size:26px;font-weight:700;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.homnay .hn{font-family:var(--head,inherit);font-size:20px;font-weight:700;margin:0}.xemcu{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff4c2;border-radius:10px;padding:8px 12px;margin-top:8px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar input{flex:1 1 170px;width:auto}
 .hint{background:var(--paper);border-radius:8px;padding:12px;display:grid;gap:6px}
 .st{min-height:24px;color:var(--moss);font-weight:600;font-size:14px}.st.bad{color:#b3261e}
@@ -210,7 +211,7 @@ textarea{resize:vertical;min-height:64px}
    <p><b>Tổng kết ngày (app tự gom):</b> 2 bối cảnh · nhớ chủ đích 2 lần (Yêu thương).<br><b>Tô đậm:</b> lúc nghe ra tình thương của má sau lời trách.<br><b>Tôi vui vì</b> sáng nay mình nghe được má, không ấm ức, cả ngày nhẹ lòng, và niềm vui đó là <b class="luongb">phần thưởng trong lương tâm</b>.</p>
   </div>
  <button class="btn" type="button" onclick="this.closest('details').open=false;this.closest('details').scrollIntoView({block:'nearest'})">Thu gọn mẫu</button></details>
- <div class="block"><div class="bar"><button class="btn" id="prev" type="button">Hôm trước</button><input type="date" id="ngay" aria-label="Ngày của giáo án"><button class="btn" id="next" type="button">Hôm sau</button></div><p class="st" id="st" role="status"></p></div>
+ <div class="block homnay"><input type="hidden" id="ngay"><p class="hn" id="ngay_lb"></p><div class="xemcu" id="xem_cu" hidden><span>Bạn đang xem lại ngày đã viết.</span><button class="btn sun" id="ve_nay" type="button">Về hôm nay</button></div><p class="st" id="st" role="status"></p></div>
  <form id="form" class="block">
   <div class="sheet am"><h3>Sáng: đặt chủ đích</h3>
    <div class="f"><label for="nt_">1. Nhận thức dẫn đường</label><select id="nt_pick" aria-label="Chọn một nhận thức có sẵn"><option value="">Chọn từ danh sách, hoặc tự viết bên dưới</option></select><textarea id="nt_" data-k="nt" placeholder="Ví dụ: 100% bối cảnh là cơ hội."></textarea></div>
@@ -381,7 +382,7 @@ function drawNT(){var box=$('nt'),g=null,grid=null;box.textContent='';byG(NT).fo
 function opts(id,a,f){var s=$(id);while(s.options.length>1)s.remove(1);a.forEach(function(x){var o=mk('option','',f(x));o.value=f(x);s.appendChild(o)})}
 function pick(p){var old=find(d.la);if(!d.bang||(old&&d.bang===old.viec))d.bang=p.viec;d.la=p.ten}
 function hint(){var p=find(d.la),h=$('hint');h.hidden=!p;h.textContent='';if(p){h.appendChild(mk('p','',p.dinh_nghia));var u=mk('p','soft','Tiêu chuẩn: '+p.tieu_chuan.join(' · '));h.appendChild(u)}}
-function fill(){$('ngay').value=cur;KEYS.forEach(function(k){var e=$(EL[k]);if(e.value!==d[k])e.value=d[k]});$('nho').textContent=d.nho;$('thap').textContent=d.thap;$('cu').hidden=!(d.bc||d.chon||d.nhodau);drawBcs();hint()}
+function fill(){$('ngay').value=cur;KEYS.forEach(function(k){var e=$(EL[k]);if(e.value!==d[k])e.value=d[k]});$('nho').textContent=d.nho;$('thap').textContent=d.thap;$('cu').hidden=!(d.bc||d.chon||d.nhodau);drawBcs();hint();nhan()}
 function save(){clearTimeout(timer);if(empty(d))delete S.days[cur];else S.days[cur]=Object.assign({},d);if(!ok){return}if(ghi())st('Đã lưu trên máy này · '+vn(cur));else st('Máy đầy hoặc trình duyệt chặn lưu. Hãy chép thành chữ để giữ lại.',true)}
 function touch(){autoNgay();drawNgay();st('Đang viết…');clearTimeout(timer);timer=setTimeout(save,400)}
 function open(day){if(timer)save();cur=day;d=norm(S.days[day]);st('');fill()}
@@ -391,7 +392,13 @@ $('nt_pick').onchange=function(){if(this.value){d.nt=this.value;this.value='';fi
 $('la_pick').onchange=function(){if(this.value){var p=find(this.value);if(p)pick(p);this.value='';fill();touch()}};
 document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){var k=b.dataset.c;d[k]=Math.max(0,d[k]+Number(b.dataset.d));fill();touch()}});
 $('form').onsubmit=function(e){e.preventDefault();save()};
-$('prev').onclick=function(){open(shift(cur,-1))};$('next').onclick=function(){open(shift(cur,1))};$('ngay').onchange=function(){if(this.value)open(this.value);else this.value=cur};
+// Giáo án luôn là HÔM NAY, tự lưu theo ngày (Nga dặn 02/12/2026). Xem lại ngày cũ qua tab Tổng kết; qua nửa đêm tự sang ngày mới.
+var THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],homNay=iso(new Date());
+function thu(s){var p=s.split('-');return THU[new Date(+p[0],p[1]-1,+p[2]).getDay()]+', '+p[2]+'/'+p[1]}
+function nhan(){var t=iso(new Date());$('ngay_lb').textContent=(cur===t?'Hôm nay · ':'Đang xem · ')+thu(cur);$('xem_cu').hidden=cur===t}
+$('ve_nay').onclick=function(){open(iso(new Date()))};
+document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible')return;var t=iso(new Date());if(t!==homNay){var dang=cur===homNay;homNay=t;if(dang)open(t)}nhan()});
+
 $('copy').onclick=function(){var D=TKD(),L=['#Ngày '+Math.max(1,soNgay(D,cur))+' · Giáo án cá nhân · '+vn(cur)];if(d.nt)L.push('Nhận thức dẫn đường: '+d.nt);if(d.la)L.push('Hôm nay tôi chọn LÀ '+d.la+(d.bang?', biểu hiện bằng: '+d.bang.replace(/\.$/,''):'')+'.');d.bcs.forEach(function(e){if(!e.bc)return;L.push((e.dam?'★ ':'')+'Lúc '+e.t+', '+(e.bc.charAt(0).toLowerCase()+e.bc.slice(1)).replace(/\.$/,'')+'.'+(e.la?' Tôi chọn LÀ '+e.la+'.':'')+(e.rv?' '+e.rv:''))});if(d.bc)L.push(d.bc+(d.chon?' Tôi đã chọn: '+d.chon:''));if(d.vui)L.push('Tôi vui vì '+d.vui.replace(/^tôi vui vì\s*/i,'').replace(/\.$/,'')+', và niềm vui đó là phần thưởng trong lương tâm.');var t=L.join('\n\n');
  try{navigator.clipboard.writeText(t).then(function(){st('Đã chép, dán vào Zalo hay ghi chú đều được')},function(){st('Trình duyệt chưa cho chép',true)})}catch(e){st('Trình duyệt chưa cho chép',true)}};
 var tkKieu='tuan';
