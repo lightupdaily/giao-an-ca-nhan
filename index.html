@@ -59,6 +59,7 @@ textarea{resize:vertical;min-height:64px}
 .cnt output{font-size:26px;font-weight:700;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
 .homnay .hn{font-family:var(--head,inherit);font-size:20px;font-weight:700;margin:0}.xemcu{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff4c2;border-radius:10px;padding:8px 12px;margin-top:8px}
 .xemthe{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;display:grid;gap:8px}#xem_ngay{max-width:220px;margin-top:6px}
+.thansua{display:grid;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}.thansua label{display:flex;gap:10px;align-items:flex-start;font-size:15px}.thansua input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:2px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar input{flex:1 1 170px;width:auto}
 .hint{background:var(--paper);border-radius:8px;padding:12px;display:grid;gap:6px}
 .st{min-height:24px;color:var(--moss);font-weight:600;font-size:14px}.st.bad{color:#b3261e}
@@ -222,7 +223,7 @@ textarea{resize:vertical;min-height:64px}
   </div>
   <div class="sheet day"><h3>Trong ngày: gặp BỐI CẢNH</h3>
    <p class="small soft">Xử lý xong một bối cảnh thì ghi luôn, không cần đợi tối.</p>
-   <div class="than"><p class="lab">Gặp BỐI CẢNH nào cũng nhớ 4 câu thần chú</p><ol><li>We are one: gia đình mình rộng bao nhiêu?<span class="giai">Để mở rộng tình yêu thương.</span></li><li>100% bối cảnh là cơ hội.<span class="giai">Để hiếu kỳ đón nhận và lên trình.</span></li><li>Một phút trước đã là quá khứ.<span class="giai">Rút bài học rồi thôi, sống trọn hiện tại để tăng thể sáng.</span></li><li>Ai cũng có sự hợp lý của họ.<span class="giai">Để chuyển cảm xúc khó chịu khi thấy người kia “vô lý”.</span></li></ol></div>
+   <div class="than" id="than"></div><div class="thansua" id="than_sua" hidden></div>
    <div class="bcs" id="bcs"></div>
    <button class="btn sun" id="addbc" type="button">+ BỐI CẢNH</button>
   </div>
@@ -264,6 +265,7 @@ textarea{resize:vertical;min-height:64px}
 <section class="view" id="v4" role="tabpanel" aria-labelledby="t4" hidden>
  <div class="card"><h3>Dùng một ngày thế nào</h3><ol class="small">
   <li><b>Sáng, đặt chủ đích:</b> chọn một nhận thức dẫn đường và phẩm chất “Hôm nay tôi LÀ”.</li>
+  <li><b>Câu thần chú</b> khác <b>nhận thức dẫn đường</b>: câu thần chú bạn giữ lâu dài, mang theo mọi bối cảnh; nhận thức dẫn đường chọn lại mỗi sáng để luyện riêng hôm nay, đi cùng phẩm chất. Một câu luyện nhiều ngày mà thấy “dính” vào mình thì nâng nó thành câu thần chú.</li>
   <li><b>Trong ngày:</b> gặp chuyện thì bấm <b>+ BỐI CẢNH</b>, ghi luôn và review ngay. Làm tốt thì bấm ★ tô đậm.</li>
   <li><b>Tối:</b> đọc tổng kết ngày app tự gom, nói hoặc viết “Tôi vui vì…”, rồi tạo thiệp.</li>
   <li><b>Cuối tuần, tháng, năm:</b> app nhắc nhìn lại, bạn nói một đoạn cảm nhận.</li></ol>
@@ -378,6 +380,23 @@ function tuGoiY(){var k=tuKhung($('tu_ten').value),g=$('tu_goi');['goc','ngo','t
 (function(){var dl=mk('datalist');dl.id='tu_ds_goi';abc(KHUNG,function(x){return x.ten}).forEach(function(x){var o=mk('option');o.value=x.ten;dl.appendChild(o)});document.body.appendChild(dl);$('tu_ten').setAttribute('list','tu_ds_goi');
  $('tu_ten').addEventListener('input',tuGoiY);
  $('tu_dung').onclick=function(){var k=tuKhung($('tu_ten').value);if(!k)return;['goc','ngo','tien','trong','ngoai','dau'].forEach(function(f){var e=$('tu_'+f);if(!e.value.trim())e.value=k[f]});$('tu_ten').value=k.ten;$('tu_dau').dispatchEvent(new Event('input'));$('tu_goi').hidden=true}})();
+// Câu thần chú của tôi: mỗi người tự chọn 1–4 câu (cô, buổi 16: "mỗi người dính một cái câu khác nhau"). Chưa chọn thì hiện 4 câu gợi ý (Nga duyệt 02/12/2026).
+var THAN0=[{cau:'We are one: gia đình mình rộng bao nhiêu?',giai:'Để mở rộng tình yêu thương.'},{cau:'100% bối cảnh là cơ hội.',giai:'Để hiếu kỳ đón nhận và lên trình.'},{cau:'Một phút trước đã là quá khứ.',giai:'Rút bài học rồi thôi, sống trọn hiện tại để tăng thể sáng.'},{cau:'Ai cũng có sự hợp lý của họ.',giai:'Để chuyển cảm xúc khó chịu khi thấy người kia “vô lý”.'}];
+function thanDs(){var o=tkGet('tk-than-chu');return o&&Array.isArray(o.items)?o.items.filter(function(x){return x&&typeof x.cau==='string'&&x.cau.trim()}):[]}
+function thanLuu(ds){tkSet('tk-than-chu',{items:ds});thanVe()}
+function thanVe(){var b=$('than'),ds=thanDs(),goi=!ds.length,l=goi?THAN0:ds;b.textContent='';
+ b.appendChild(mk('p','lab',goi?'Gợi ý câu thần chú: gặp BỐI CẢNH nào cũng nhớ':'Gặp BỐI CẢNH nào cũng nhớ câu thần chú của tôi'));
+ var ol=mk('ol');l.forEach(function(x){var li=mk('li','',x.cau);if(x.giai)li.appendChild(mk('span','giai',x.giai));ol.appendChild(li)});b.appendChild(ol);
+ var bar=mk('div','bar');if(goi){var u=mk('button','btn sun','Dùng các câu này');u.type='button';u.onclick=function(){thanLuu(THAN0.slice())};bar.appendChild(u)}
+ var s=mk('button','linkbtn',goi?'Tự chọn câu của tôi':'Đổi câu thần chú');s.type='button';s.onclick=thanMo;bar.appendChild(s);b.appendChild(bar)}
+function thanMo(){var e=$('than_sua'),ds=thanDs(),co={};ds.forEach(function(x){co[x.cau]=x});e.textContent='';e.hidden=false;
+ e.appendChild(mk('p','small','Chọn tối đa 4 câu chạm bạn nhất. Cô dạy: “mỗi người dính một cái câu khác nhau” (buổi 16).'));
+ var tb=mk('p','small soft');var ca=[],seen={};THAN0.concat(NT.map(function(x){return{cau:x.cau,giai:''}})).concat(ds).forEach(function(x){if(!seen[x.cau]){seen[x.cau]=1;ca.push(x)}});
+ function gom(){var out=[];e.querySelectorAll('input[type=checkbox]').forEach(function(c){if(c.checked)out.push(ca[+c.value])});return out}
+ ca.forEach(function(x,i){var l=mk('label'),c=mk('input');c.type='checkbox';c.value=i;c.checked=!!co[x.cau];c.onchange=function(){var g=gom();if(g.length>4){c.checked=false;tb.textContent='Tối đa 4 câu thôi, bỏ bớt một câu rồi chọn tiếp.';return}tb.textContent='';thanLuu(g)};l.appendChild(c);l.appendChild(mk('span','',x.cau));e.appendChild(l)});
+ var f=mk('div','bar'),t=mk('input');t.type='text';t.placeholder='Hoặc tự viết một câu của bạn';var a=mk('button','btn','Thêm');a.type='button';
+ a.onclick=function(){var v=t.value.trim();if(!v)return;var g=gom();if(g.length>=4){tb.textContent='Đã đủ 4 câu, bỏ bớt một câu rồi thêm.';return}g.push({cau:v,giai:''});thanLuu(g);thanMo()};
+ f.appendChild(t);f.appendChild(a);e.appendChild(f);e.appendChild(tb);var x=mk('button','btn sun','Xong');x.type='button';x.onclick=function(){e.hidden=true};e.appendChild(x)}
 // Nút "Chọn cho hôm nay" trong thẻ: điền vào giáo án HÔM NAY, ở yên chỗ đang đọc (Nga duyệt 02/12/2026).
 function chonBtn(b,lam){var k=mk('button','btn sun','Chọn cho hôm nay'),ok=mk('p','small');k.type='button';ok.hidden=true;
  k.onclick=function(){Promise.resolve(open(iso(new Date()))).then(function(){var thay=lam();fill();touch();k.textContent='✓ Đã chọn cho hôm nay';ok.textContent=thay?'Đã thay câu cũ. ':'';
@@ -543,11 +562,11 @@ function hienLanTai(){var e=$('lanTai');if(e)e.textContent=S.saoluu?'Lần tải
 $('nhap').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.loai!=='giao-an-ca-nhan'||!o.days)throw 0;var moi=0,trung=[];Object.keys(o.days).forEach(function(k){if(!/^\d{4}-\d\d-\d\d$/.test(k))return;if(S.days[k]&&JSON.stringify(S.days[k])!==JSON.stringify(norm(o.days[k])))trung.push(k);else if(!S.days[k])moi++});
   var de=trung.length?confirm(trung.length+' ngày đã có trên máy này và khác bản sao lưu ('+trung.slice(0,3).map(vn).join(', ')+(trung.length>3?'…':'')+'). Bấm OK để lấy theo bản sao lưu, Huỷ để giữ bản trên máy.'):false;
   Object.keys(o.days).forEach(function(k){if(!/^\d{4}-\d\d-\d\d$/.test(k))return;if(!S.days[k]||(de&&trung.indexOf(k)>=0))S.days[k]=norm(o.days[k])});if(!S.ten&&typeof o.ten==='string')S.ten=o.ten;if(o.tk&&typeof o.tk==='object')Object.keys(o.tk).forEach(function(k){if(!S.tk[k])S.tk[k]=o.tk[k]});
-  if(ghi()){chao();d=norm(S.days[cur]);fill();drawDays();st('Đã mở bản sao lưu: thêm '+moi+' ngày'+(trung.length?(de?', lấy theo bản sao lưu '+trung.length+' ngày':', giữ nguyên '+trung.length+' ngày trên máy'):'')+'.',false,'st2')}else st('Chưa ghi được vào máy này.',true,'st2')}catch(e){st('File này không phải bản sao lưu giáo án.',true,'st2')}};r.readAsText(f)};
+  if(ghi()){chao();thanVe();d=norm(S.days[cur]);fill();drawDays();st('Đã mở bản sao lưu: thêm '+moi+' ngày'+(trung.length?(de?', lấy theo bản sao lưu '+trung.length+' ngày':', giữ nguyên '+trung.length+' ngày trên máy'):'')+'.',false,'st2')}else st('Chưa ghi được vào máy này.',true,'st2')}catch(e){st('File này không phải bản sao lưu giáo án.',true,'st2')}};r.readAsText(f)};
 var hoiCai=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();hoiCai=e;$('cai').classList.remove('hide')});
 $('cai').onclick=function(){if(hoiCai){hoiCai.prompt();hoiCai=null;$('cai').classList.add('hide')}};
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('caidat').classList.add('hide');
-drawPC();drawNT();tuNap();d=norm(S.days[cur]);fill();show(location.hash.slice(1)||(coSan?'giao-an':'pham-chat'));
+drawPC();drawNT();tuNap();thanVe();d=norm(S.days[cur]);fill();show(location.hash.slice(1)||(coSan?'giao-an':'pham-chat'));
 // Tự nhận bản mới (02/12/2026): mỗi lần mở lại app thì hỏi bản mới; có bản mới thì lưu rồi tải lại một lần.
 if('serviceWorker' in navigator&&location.protocol!=='file:'){var coSW=!!navigator.serviceWorker.controller,daTai=false;
  navigator.serviceWorker.register('sw.js').then(function(r){document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')r.update().catch(function(){})})}).catch(function(){});
