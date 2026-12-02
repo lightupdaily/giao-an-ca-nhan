@@ -320,16 +320,22 @@ function drawPC(){var box=$('pc');box.textContent='';var g=null,grid=null,host=b
  function list(l,a){if(!a||!a.length)return;var w=mk('div');w.appendChild(mk('span','lab',l));var u=mk('ul');a.forEach(function(x){u.appendChild(mk('li','',x))});w.appendChild(u);b.appendChild(w)}
  txt('Vì sao cần',p.vi_sao);list('Lên trình thì được gì',p.loi_ich);txt('Khi nào cần',p.tien_de);txt('Ví dụ',p.vi_du);txt('Dấu hiệu đã mở',p.dau_hieu);
  list('Ngộ nhận',p.ngo_nhan);list('Tiêu chuẩn',p.tieu_chuan);if(n)b.appendChild(mk('p','small','Nhận thức đi cùng: '+n.cau));b.appendChild(mk('p','small','Gợi ý việc đếm được: '+p.viec));
- var k=mk('button','btn sun','Chọn cho hôm nay');k.type='button';k.onclick=function(){open(iso(new Date()));pick(p);if(!d.nt&&n)d.nt=n.cau;fill();touch();go('giao-an')};b.appendChild(k);
+ chonBtn(b,function(){var thay=d.la&&d.la!==p.ten;pick(p);if(!d.nt&&n)d.nt=n.cau;return thay});
  if(p.goc||p.nguon_dn){var sd=mk('details','src');sd.appendChild(mk('summary','small','Gốc và nguồn từ lớp'));if(p.goc)sd.appendChild(mk('p','small','Đi từ định nghĩa gốc: '+p.goc));if(p.nguon_dn)sd.appendChild(mk('p','small soft',p.nguon_dn));b.appendChild(sd)}
  dd.appendChild(b);grid.appendChild(dd)});
  opts('la_pick',PC,function(p){return p.ten})}
 function byG(a){var o=['Quy luật nền'];a.forEach(function(x){if(o.indexOf(x.nhom)<0)o.push(x.nhom)});return a.slice().sort(function(x,y){return o.indexOf(x.nhom)-o.indexOf(y.nhom)||x.so-y.so})}
+// Nút "Chọn cho hôm nay" trong thẻ: điền vào giáo án HÔM NAY, ở yên chỗ đang đọc (Nga duyệt 02/12/2026).
+function chonBtn(b,lam){var k=mk('button','btn sun','Chọn cho hôm nay'),ok=mk('p','small');k.type='button';ok.hidden=true;
+ k.onclick=function(){Promise.resolve(open(iso(new Date()))).then(function(){var thay=lam();fill();touch();k.textContent='✓ Đã chọn cho hôm nay';ok.textContent=thay?'Đã thay câu cũ. ':'';
+  var a=mk('a','','Mở giáo án →');a.href='#giao-an';a.onclick=function(e){e.preventDefault();go('giao-an');scrollTo(0,0)};ok.appendChild(a);ok.hidden=false}).catch(function(){})};
+ b.appendChild(k);b.appendChild(ok)}
 function drawNT(){var box=$('nt'),g=null,grid=null;box.textContent='';byG(NT).forEach(function(x){if(x.nhom!==g){g=x.nhom;box.appendChild(mk('p','grp',g));grid=mk('div','pqs nqs');box.appendChild(grid)}
  var dd=mk('details','pq nq'),sm=mk('summary','',x.so+'. '+x.cau),b=mk('div','pqb');dd.appendChild(sm);
  function txt(l,v){if(!v)return;var w=mk('div');w.appendChild(mk('span','lab',l));w.appendChild(mk('p','',v));b.appendChild(w)}
  function list(l,a){if(!a||!a.length)return;var w=mk('div');w.appendChild(mk('span','lab',l));var u=mk('ul');a.forEach(function(y){u.appendChild(mk('li','',y))});w.appendChild(u);b.appendChild(w)}
  txt('Nghĩa là gì',x.nghia);txt('Vì sao quan trọng',x.vi_sao);list('Ngộ nhận',x.ngo_nhan);txt('Khi nào nhớ câu này',x.khi_nao);txt('Ví dụ',x.vi_du);txt('Câu tự soi',x.tu_soi);
+ chonBtn(b,function(){var thay=d.nt&&d.nt!==x.cau;d.nt=x.cau;return thay});
  if(x.nguon_dn){var sd=mk('details','src');sd.appendChild(mk('summary','small','Nguồn từ lớp'));sd.appendChild(mk('p','small soft',x.nguon_dn));b.appendChild(sd)}
  dd.appendChild(b);grid.appendChild(dd)});opts('nt_pick',NT,function(x){return x.cau})}
 function opts(id,a,f){var s=$(id);while(s.options.length>1)s.remove(1);a.forEach(function(x){var o=mk('option','',f(x));o.value=f(x);s.appendChild(o)})}
