@@ -385,11 +385,11 @@ var THAN0=[{cau:'We are one: gia đình mình rộng bao nhiêu?',giai:'Để m�
 function thanDs(){var o=tkGet('tk-than-chu');return o&&Array.isArray(o.items)?o.items.filter(function(x){return x&&typeof x.cau==='string'&&x.cau.trim()}):[]}
 function thanLuu(ds){tkSet('tk-than-chu',{items:ds});thanVe()}
 function thanVe(){var b=$('than'),ds=thanDs(),goi=!ds.length,l=goi?THAN0:ds;b.textContent='';
- b.appendChild(mk('p','lab',goi?'Gợi ý câu thần chú: gặp BỐI CẢNH nào cũng nhớ':'Gặp BỐI CẢNH nào cũng nhớ câu thần chú của tôi'));
+ b.appendChild(mk('p','lab','Gặp BỐI CẢNH nào cũng nhớ câu thần chú của tôi'));
  var ol=mk('ol');l.forEach(function(x){var li=mk('li','',x.cau);if(x.giai)li.appendChild(mk('span','giai',x.giai));ol.appendChild(li)});b.appendChild(ol);
- var bar=mk('div','bar');if(goi){var u=mk('button','btn sun','Dùng các câu này');u.type='button';u.onclick=function(){thanLuu(THAN0.slice())};bar.appendChild(u)}
- var s=mk('button','linkbtn',goi?'Tự chọn câu của tôi':'Đổi câu thần chú');s.type='button';s.onclick=thanMo;bar.appendChild(s);b.appendChild(bar)}
-function thanMo(){var e=$('than_sua'),ds=thanDs(),co={};ds.forEach(function(x){co[x.cau]=x});e.textContent='';e.hidden=false;
+ var bar=mk('div','bar');
+ var s=mk('button','linkbtn','Đổi câu thần chú');s.type='button';s.onclick=thanMo;bar.appendChild(s);b.appendChild(bar)}
+function thanMo(){var e=$('than_sua'),ds=thanDs(),co={};if(!ds.length)ds=THAN0.slice();ds.forEach(function(x){co[x.cau]=x});e.textContent='';e.hidden=false;
  e.appendChild(mk('p','small','Chọn tối đa 4 câu chạm bạn nhất. Cô dạy: “mỗi người dính một cái câu khác nhau” (buổi 16).'));
  var tb=mk('p','small soft');var ca=[],seen={};THAN0.concat(NT.map(function(x){return{cau:x.cau,giai:''}})).concat(ds).forEach(function(x){if(!seen[x.cau]){seen[x.cau]=1;ca.push(x)}});
  function gom(){var out=[];e.querySelectorAll('input[type=checkbox]').forEach(function(c){if(c.checked)out.push(ca[+c.value])});return out}
