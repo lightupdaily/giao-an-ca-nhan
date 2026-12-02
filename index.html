@@ -329,7 +329,7 @@ if(!coSan&&ok){$('chao').hidden=false}
 $('batdau').onclick=function(){S.ten=$('ten').value.trim();ghi();$('chao').hidden=true;chao();go('giao-an')};
 chao();
 function show(h){var v=h==='giao-an'?2:h==='hanh-trinh'?3:h==='huong-dan'?4:1;[1,2,3,4].forEach(function(i){$('v'+i).hidden=i!==v;$('t'+i).setAttribute('aria-selected',i===v)});if(v===3)drawDays();if(v===4&&typeof hienLanTai==='function')hienLanTai()}
-function go(h){if(location.hash.slice(1)!==h)location.hash=h;show(h);scrollTo(0,0)}
+function go(h){var ts=$('than_sua');if(ts&&!ts.hidden){ts.hidden=true;thanVe()}if(location.hash.slice(1)!==h)location.hash=h;show(h);scrollTo(0,0)}
 $('t1').onclick=function(){go('pham-chat')};$('t2').onclick=function(){go('giao-an')};$('t3').onclick=function(){go('hanh-trinh')};$('t4').onclick=function(){go('huong-dan')};
 $('addbc').onclick=function(){d.bcs.push({t:hm(),bc:'',la:d.la,rv:'',dam:false});drawBcs();touch();var a=document.querySelectorAll('.bcx textarea');if(a.length>1)a[a.length-2].focus()};
 addEventListener('hashchange',function(){show(location.hash.slice(1))});
@@ -388,7 +388,7 @@ function thanVe(){var b=$('than'),ds=thanDs(),goi=!ds.length,l=goi?THAN0:ds;b.te
  b.appendChild(mk('p','lab','Gặp BỐI CẢNH nào cũng nhớ câu thần chú của tôi'));
  var ol=mk('ol');l.forEach(function(x){var li=mk('li','',x.cau);if(x.giai)li.appendChild(mk('span','giai',x.giai));ol.appendChild(li)});b.appendChild(ol);
  var bar=mk('div','bar');
- var s=mk('button','linkbtn','Đổi câu thần chú');s.type='button';s.onclick=thanMo;bar.appendChild(s);b.appendChild(bar)}
+ var dang=!$('than_sua').hidden,s=mk('button','linkbtn',dang?'Thu gọn':'Đổi câu thần chú');s.type='button';s.onclick=function(){if(!$('than_sua').hidden){$('than_sua').hidden=true;thanVe()}else{thanMo();thanVe()}};bar.appendChild(s);b.appendChild(bar)}
 function thanMo(){var e=$('than_sua'),ds=thanDs(),co={};if(!ds.length)ds=THAN0.slice();ds.forEach(function(x){co[x.cau]=x});e.textContent='';e.hidden=false;
  e.appendChild(mk('p','small','Chọn tối đa 4 câu chạm bạn nhất. Cô dạy: “mỗi người dính một cái câu khác nhau” (buổi 16).'));
  var tb=mk('p','small soft');var ca=[],seen={};THAN0.concat(NT.map(function(x){return{cau:x.cau,giai:''}})).concat(ds).forEach(function(x){if(!seen[x.cau]){seen[x.cau]=1;ca.push(x)}});
@@ -396,7 +396,7 @@ function thanMo(){var e=$('than_sua'),ds=thanDs(),co={};if(!ds.length)ds=THAN0.s
  var hop=mk('div','thands');e.appendChild(hop);ca.forEach(function(x,i){var l=mk('label'),c=mk('input');c.type='checkbox';c.value=i;c.checked=!!co[x.cau];c.onchange=function(){var g=gom();if(g.length>4){c.checked=false;tb.textContent='Tối đa 4 câu thôi, bỏ bớt một câu rồi chọn tiếp.';return}tb.textContent='';thanLuu(g)};l.appendChild(c);l.appendChild(mk('span','',x.cau));hop.appendChild(l)});
  var f=mk('div','bar'),t=mk('input');t.type='text';t.placeholder='Hoặc tự viết một câu của bạn';var a=mk('button','btn','Thêm');a.type='button';
  a.onclick=function(){var v=t.value.trim();if(!v)return;var g=gom();if(g.length>=4){tb.textContent='Đã đủ 4 câu, bỏ bớt một câu rồi thêm.';return}g.push({cau:v,giai:''});thanLuu(g);thanMo()};
- f.appendChild(t);f.appendChild(a);e.appendChild(f);e.appendChild(tb);var x=mk('button','btn sun','Xong');x.type='button';x.onclick=function(){e.hidden=true};e.appendChild(x)}
+ f.appendChild(t);f.appendChild(a);e.appendChild(f);e.appendChild(tb);var x=mk('button','btn sun','Xong');x.type='button';x.onclick=function(){e.hidden=true;thanVe()};e.appendChild(x)}
 // Nút "Chọn cho hôm nay" trong thẻ: điền vào giáo án HÔM NAY, ở yên chỗ đang đọc (Nga duyệt 02/12/2026).
 function chonBtn(b,lam){var k=mk('button','btn sun','Chọn cho hôm nay'),ok=mk('p','small');k.type='button';ok.hidden=true;
  k.onclick=function(){Promise.resolve(open(iso(new Date()))).then(function(){var thay=lam();fill();touch();k.textContent='✓ Đã chọn cho hôm nay';ok.textContent=thay?'Đã thay câu cũ. ':'';
