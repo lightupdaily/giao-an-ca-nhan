@@ -115,6 +115,7 @@ textarea{resize:vertical;min-height:64px}
 .tkd p{background:var(--paper);border-left:4px solid var(--sun);border-radius:6px;padding:8px 12px;font-size:14px}
 .than{background:var(--sunbg);border-radius:10px;padding:12px 16px}
 .than ol{margin:6px 0 0;padding-left:22px;display:grid;gap:4px;font-family:var(--display);font-size:19px;color:var(--accent);font-weight:600}
+.kco{background:var(--paper);border-left:3px solid var(--sun);padding:8px 12px;border-radius:8px;margin:8px 0 0}
 .goi{margin:0;padding-left:20px;display:grid;gap:4px}
 .tkd p.on{border-left-color:var(--accent);background:var(--sunbg)}
 .tkd .star{min-height:34px;padding:4px 10px;margin-right:6px}
@@ -250,7 +251,7 @@ textarea{resize:vertical;min-height:64px}
   <div id="tk"></div>
  <div class="sheet pm" id="tkf"><h3 id="tkh">Cảm nhận tuần này</h3>
    <p class="small">Đọc lại phần tổng kết ở trên, rồi nói hoặc viết một đoạn. Gợi ý:</p>
-   <ul class="small goi"><li>Mình cảm nhận thế nào? Niềm hạnh phúc trong lương tâm của mình ra sao?</li><li>Thứ tự ưu tiên nào của mình đã thay đổi?</li><li>Mình sẽ phát huy điều gì?</li><li>Điều mình muốn lên trình, nâng hạng sắp tới là gì?</li></ul>
+   <ul class="small goi"><li>Mình cảm nhận thế nào? Niềm hạnh phúc trong lương tâm của mình ra sao?</li><li>Thứ tự ưu tiên nào của mình đã thay đổi?</li><li>Mình sẽ phát huy điều gì?</li><li>Điều mình muốn lên trình, nâng hạng sắp tới là gì?</li></ul><p class="small kco" id="tk_co"></p>
    <div class="bar"><button class="btn sun" id="mic" type="button">🎤 Bấm để nói</button><span class="small soft" id="micst" aria-live="polite"></span></div>
    <textarea id="tk_cam" rows="7" aria-labelledby="tkh" placeholder="Ví dụ: Tuần này mình thấy nhẹ lòng hơn. Lúc hỏi con trước khi giục, con kể hết, mình thấy ấm trong lòng, đó là phần thưởng trong lương tâm. Mình sẽ phát huy việc hỏi trước rồi cùng con định nghĩa lại. Tuần tới mình muốn lên trình thích nghi: khi kế hoạch đổi, mình hỏi “vậy mình làm gì vui nhỉ?”."></textarea>
    <p class="luong">…và niềm vui đó là <b>phần thưởng trong lương tâm</b>.</p>
@@ -420,10 +421,13 @@ var tkOff=0,HIEN_LINK=false;
 var GOI={tuan:['Niềm hạnh phúc trong lương tâm tuần này ra sao?','Thứ tự ưu tiên nào của mình đã thay đổi?','Mình sẽ phát huy điều gì?','Tuần tới mình muốn lên trình phẩm chất nào?'],
  thang:['Phẩm chất nào đã thành thói quen, không cần nhắc nữa?','Điều gì trước đây là vấn đề, giờ không còn thấy là vấn đề?','Thứ tự ưu tiên nào đã đổi?','Tháng tới mình muốn lên trình điều gì?'],
  nam:['Mình của năm ngoái và mình bây giờ khác nhau thế nào?','Định nghĩa nào của mình đã đổi: về con, về mình, về hạnh phúc?','Khoảnh khắc nào trong năm mình muốn giữ mãi?','Năm tới mình muốn LÀ ai?']};
-var PH={tuan:'Ví dụ: Tuần này mình nhẹ lòng hơn. Lúc nghe ra má vì thương mà trách, mình thấy ấm trong lòng, đó là phần thưởng trong lương tâm. Mình sẽ phát huy việc nghe trước rồi mới nói. Tuần tới mình muốn lên trình thích nghi.',
- thang:'Ví dụ: Tháng này hỏi con trước khi trách đã thành thói quen. Con làm đổ đồ, mình không còn nóng mặt. Mình bớt giờ điện thoại buổi tối để đọc cùng con. Tháng tới mình muốn lên trình bền chí.',
- nam:'Ví dụ: Năm ngoái mình hay tự trách, năm nay mình biết ghi nhận mình. Định nghĩa của mình về con đã đổi: con là quặng mỏ châu ngọc, không phải đứa trẻ cần sửa. Năm tới mình muốn LÀ người mẹ bình an.'};
-function tkFillGoi(){var u=document.querySelector('.goi');if(u){u.textContent='';GOI[tkKieu].forEach(function(s){u.appendChild(mk('li','',s))})}$('tk_cam').placeholder=PH[tkKieu];$('mkThiepK').textContent='🎴 Tạo thiệp '+tkW()[0]}
+var CO={tuan:'Gợi nhớ lời cô: tổng kết thì “chỉ đếm lần mình thắp đèn” (25/11), và tự hỏi “nhờ cái gì mà mình nhớ” (buổi 16, 16/10).',
+ thang:'Gợi nhớ chuyện cô kể: hồi xưa vợ chồng khác ý là cô “rất khó chịu nha, ủa sao cứ nghĩ khác tôi vậy”; khi trưởng thành hơn, cô “hỏi ý để thấy một góc nhìn mà mình không thấy” (buổi 19, 20/10). Điều từng là vấn đề đã thành món quà.',
+ nam:'Gợi nhớ chuyện cô kể: hồi xưa cô biết ơn người làm khó mình vì nghĩ “họ phải đóng vai ác để cho mình soi”; sau cô hiểu “họ đang không có đóng vai ác… cái lộ trình tiến hoá của họ họ đang cần cái điều đó” (buổi 30, 02/11). Định nghĩa của cô về người khác đã đổi.'};
+var PH={tuan:'Ví dụ: Tuần này mình đếm được 6 lần thắp đèn. Lần nhớ nhất: con làm đổ sữa lúc mình đang vội, mình chọn LÀ bình an, nhờ chữ BỐI CẢNH dán ở tủ lạnh. Mình sẽ phát huy việc thở một hơi trước khi nói. Tuần tới mình muốn lên trình thích nghi.',
+ thang:'Ví dụ: Tháng này chồng góp ý khác mình, mình không còn khó chịu mà hỏi thêm: “anh thấy góc nào mình chưa thấy?”. Hỏi ý đã thành thói quen. Tháng tới mình muốn lên trình bền chí.',
+ nam:'Ví dụ: Năm ngoái mình coi người làm khó mình là đối phương. Năm nay mình hiểu họ cũng đang đi lộ trình của họ, và mình cũng là bối cảnh cho họ. Năm tới mình muốn LÀ người mẹ bình an.'};
+function tkFillGoi(){var u=document.querySelector('.goi');if(u){u.textContent='';GOI[tkKieu].forEach(function(s){u.appendChild(mk('li','',s))})}var co=$('tk_co');if(co)co.textContent=CO[tkKieu];$('tk_cam').placeholder=PH[tkKieu];$('mkThiepK').textContent='🎴 Tạo thiệp '+tkW()[0]}
 function tkXem(k,o){tkKieu=k;tkOff=o;document.querySelectorAll('.tkk').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===k)});go('hanh-trinh');tkFill();drawTK(TKD())}
 function drawNhac(D){var e=$('nhacTK');if(!e)return;var t=new Date(),out=null;
  function chua(k,o){var r=tongKet(D,k,o);if(!r.ngay)return false;var x=tkGet('tk-'+k+'-'+r.from);return !(x&&x.cam&&x.cam.trim())}
