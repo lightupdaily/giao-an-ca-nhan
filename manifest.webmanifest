@@ -2,7 +2,7 @@
  "name": "Giáo án cá nhân",
  "short_name": "Giáo án cá nhân",
  "lang": "vi",
- "description": "Mỗi sáng chọn mình là ai, mỗi tối đếm điều mình đã làm được.",
+ "description": "Mỗi ngày khi còn kịp thì hãy tăng và tụ thể sáng.",
  "start_url": "./#giao-an",
  "scope": "./",
  "display": "standalone",
