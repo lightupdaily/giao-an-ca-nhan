@@ -221,7 +221,9 @@ textarea{resize:vertical;min-height:64px}
  <div class="block"><h2>Những ngày đã viết</h2><div class="days" id="days"></div></div>
  <div class="card">
   <h3>Giữ giáo án an toàn</h3>
-  <p class="small">Giáo án chỉ nằm trong trình duyệt của máy này. Xoá dữ liệu trình duyệt, đổi máy hay dùng chế độ ẩn danh là mất. Mỗi tuần nên <b>tải bản sao lưu</b> một lần và cất vào chỗ của bạn.</p>
+  <p class="small">Giáo án tự lưu trên máy này, bạn không cần bấm lưu. Nhưng xoá dữ liệu trình duyệt hay đổi máy là mất, nên mỗi tuần tải một bản về cất riêng.</p>
+  <ul class="small goi"><li><b>Tải bản sao lưu:</b> lấy <b>toàn bộ</b> giáo án từ ngày đầu tới hôm nay ra một file, cất vào Zalo “Cloud của tôi”, Google Drive hoặc iCloud.</li><li><b>Mở bản sao lưu:</b> dùng khi đổi máy. Chọn file đã cất, giáo án cũ hiện lại đầy đủ.</li></ul>
+  <p class="small soft" id="lanTai"></p>
   <div class="bar"><button class="btn sun" id="xuat" type="button">Tải bản sao lưu</button><label class="btn" for="nhap" style="display:inline-flex;align-items:center">Mở bản sao lưu</label><input type="file" id="nhap" accept="application/json,.json" class="hide"></div>
   <p class="st" id="st2" role="status"></p>
  </div>
@@ -266,7 +268,7 @@ function empty(x){return !x.nho&&!x.thap&&!x.bcs.length&&KEYS.every(function(k){
 function mk(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e}
 function st(m,bad,id){var e=$(id||'st');e.textContent=m;e.className='st'+(bad?' bad':'')}
 // Kho: một khoá trong localStorage. Đọc lỗi thì báo, không ghi đè.
-function doc(){try{var r=localStorage.getItem(KHO);if(r){var o=JSON.parse(r);S.ten=typeof o.ten==='string'?o.ten:'';S.tk=(o.tk&&typeof o.tk==='object')?o.tk:{};S.days={};Object.keys(o.days||{}).forEach(function(k){if(/^\d{4}-\d\d-\d\d$/.test(k))S.days[k]=norm(o.days[k])});return true}return false}catch(e){ok=false;return false}}
+function doc(){try{var r=localStorage.getItem(KHO);if(r){var o=JSON.parse(r);S.ten=typeof o.ten==='string'?o.ten:'';S.tk=(o.tk&&typeof o.tk==='object')?o.tk:{};S.saoluu=typeof o.saoluu==='string'?o.saoluu:'';S.days={};Object.keys(o.days||{}).forEach(function(k){if(/^\d{4}-\d\d-\d\d$/.test(k))S.days[k]=norm(o.days[k])});return true}return false}catch(e){ok=false;return false}}
 function ghi(){try{localStorage.setItem(KHO,JSON.stringify(S));return true}catch(e){return false}}
 var coSan=doc();
 if(!ok){st('Trình duyệt này đang chặn lưu (có thể do chế độ ẩn danh). Bạn vẫn viết được, nhưng đóng trang là mất. Hãy chép thành chữ trước khi đóng.',true)}
@@ -425,10 +427,11 @@ function drawTK(D){var box=$('tk');if(!box)return;box.textContent='';var r=tongK
  var nx=tt.filter(function(p){return !(r.la[p.ten]||r.hien[p.ten])})[0];if(nx)box.appendChild(mk('p','nhac small','Gợi ý cho '+W[2]+': rèn '+nx.ten+'. '+(nx.vi_sao||'')))}
 document.querySelectorAll('.tkk').forEach(function(b){b.onclick=function(){tkKieu=b.dataset.k;tkOff=0;document.querySelectorAll('.tkk').forEach(function(x){x.setAttribute('aria-pressed',x===b)});tkFill();drawTK(TKD())}});
 function drawDays(){var ks=Object.keys(S.days).sort().reverse(),b=$('days');b.textContent='';
- drawTK(S.days);tkFill();drawNhac(TKD());
+ drawTK(S.days);tkFill();drawNhac(TKD());hienLanTai();
  if(!ks.length){b.appendChild(mk('p','soft','Ngày đầu tiên bạn viết sẽ hiện ở đây.'));return}
  ks.forEach(function(k){var x=S.days[k],e=mk('button');e.type='button';e.appendChild(mk('span','',vn(k)));e.appendChild(mk('span','',x.la||'(chưa chọn)'));e.appendChild(mk('span','n soft','nhớ '+x.nho+' · thắp '+x.thap+(x.bcs.length?' · '+x.bcs.length+' bối cảnh':'')));e.onclick=function(){open(k);go('giao-an')};b.appendChild(e)})}
-$('xuat').onclick=function(){save();var blob=new Blob([JSON.stringify({loai:'giao-an-ca-nhan',phien_ban:1,xuat_luc:new Date().toISOString(),ten:S.ten,tk:S.tk,days:S.days},null,1)],{type:'application/json'});var a=mk('a');a.href=URL.createObjectURL(blob);a.download='giao-an-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);st('Đã tạo bản sao lưu '+Object.keys(S.days).length+' ngày. Cất file vào Zalo "Cloud của tôi", Google Drive hoặc iCloud.',false,'st2')};
+$('xuat').onclick=function(){save();var blob=new Blob([JSON.stringify({loai:'giao-an-ca-nhan',phien_ban:1,xuat_luc:new Date().toISOString(),ten:S.ten,tk:S.tk,days:S.days},null,1)],{type:'application/json'});var a=mk('a');a.href=URL.createObjectURL(blob);a.download='giao-an-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);S.saoluu=iso(new Date());ghi();hienLanTai();st('Đã tải bản sao lưu '+Object.keys(S.days).length+' ngày. Cất file vào Zalo "Cloud của tôi", Google Drive hoặc iCloud.',false,'st2')};
+function hienLanTai(){var e=$('lanTai');if(e)e.textContent=S.saoluu?'Lần tải gần nhất: '+vn(S.saoluu)+'.':'Chưa tải bản sao lưu lần nào.'}
 $('nhap').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.loai!=='giao-an-ca-nhan'||!o.days)throw 0;var moi=0,trung=[];Object.keys(o.days).forEach(function(k){if(!/^\d{4}-\d\d-\d\d$/.test(k))return;if(S.days[k]&&JSON.stringify(S.days[k])!==JSON.stringify(norm(o.days[k])))trung.push(k);else if(!S.days[k])moi++});
   var de=trung.length?confirm(trung.length+' ngày đã có trên máy này và khác bản sao lưu ('+trung.slice(0,3).map(vn).join(', ')+(trung.length>3?'…':'')+'). Bấm OK để lấy theo bản sao lưu, Huỷ để giữ bản trên máy.'):false;
   Object.keys(o.days).forEach(function(k){if(!/^\d{4}-\d\d-\d\d$/.test(k))return;if(!S.days[k]||(de&&trung.indexOf(k)>=0))S.days[k]=norm(o.days[k])});if(!S.ten&&typeof o.ten==='string')S.ten=o.ten;if(o.tk&&typeof o.tk==='object')Object.keys(o.tk).forEach(function(k){if(!S.tk[k])S.tk[k]=o.tk[k]});
