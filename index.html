@@ -182,7 +182,7 @@ textarea{resize:vertical;min-height:64px}
  <div class="block"><h2>Nhận thức dẫn đường</h2><p class="soft">Mỗi sáng chọn một câu đi cùng phẩm chất. Nhấn vào câu để mở nghĩa, ngộ nhận, ví dụ cô kể và câu tự soi.</p><div id="nt"></div></div>
  <div class="block"><h2>Phẩm chất để rèn</h2><p class="soft">Chân thật là nền. Tám phẩm chất trọng tâm để thực hành mỗi tuần một cái; kho ôn bài ở cuối. Nhấn vào tên để mở.</p><div id="pc"></div></div>
  <div class="block" id="tu"><h2>Tự định nghĩa một phẩm chất</h2><p class="soft">Sáu câu hỏi theo cách cô làm mẫu với chữ “dũng cảm” (23/11). Chưa chắc thì cứ viết bản đầu rồi sửa dần, cô dặn: “lúc bạn không biết thì bạn hãy bịa ra đi”. Viết tới đâu tự lưu tới đó; phẩm chất của bạn sẽ có trong danh sách “Hôm nay tôi LÀ”.</p>
-  <div class="tuf">
+  <div class="tuf"><p class="small soft">Khung: [Phẩm chất] là, khi gặp [trở ngại / bối cảnh], bên trong mình [giữ điều gì với chính mình]. Bên ngoài mình [làm hoặc từ chối điều gì cho người khác]. Không phải [ngộ nhận]. Dấu hiệu: [một việc đếm được].</p><p class="small kco"><b>Mẫu của cô:</b> Dũng cảm là, khi gặp trở ngại, bên trong mình dám sống nhất quán với giá trị của mình, kể cả từ chối điều vi phạm thân tâm trí. Bên ngoài mình dám lên tiếng để bảo vệ người khác, càng nhiều người càng tốt. Không phải đánh đấm hay liều. Dấu hiệu: hôm nay mình dám nói “không” với một việc trái giá trị của mình.</p>
    <div class="f"><label for="tu_ten">Phẩm chất</label><input type="text" id="tu_ten" placeholder="Ví dụ (cô làm mẫu): Dũng cảm" autocomplete="off"></div>
    <div class="f"><label for="tu_goc">1. Đi từ gốc nào?</label><input type="text" id="tu_goc" placeholder="Ví dụ: từ bi; tất cả là một" autocomplete="off"></div>
    <div class="f"><label for="tu_ngo">2. Không phải là… (ngộ nhận)</label><input type="text" id="tu_ngo" placeholder="Ví dụ: đánh đấm hay liều" autocomplete="off"></div>
@@ -190,7 +190,7 @@ textarea{resize:vertical;min-height:64px}
    <div class="f"><label for="tu_trong">4. Bên trong, với chính mình, mình…</label><textarea id="tu_trong" rows="2" placeholder="Ví dụ: dám sống nhất quán với giá trị của mình, kể cả từ chối điều vi phạm thân tâm trí"></textarea></div>
    <div class="f"><label for="tu_ngoai">5. Bên ngoài, với người khác, mình…</label><textarea id="tu_ngoai" rows="2" placeholder="Ví dụ: dám lên tiếng để bảo vệ người khác, càng nhiều người càng tốt"></textarea></div>
    <div class="f"><label for="tu_dau">6. Dấu hiệu đếm được</label><input type="text" id="tu_dau" placeholder="Ví dụ: hôm nay mình dám nói “không” với một việc trái giá trị của mình" autocomplete="off"></div>
-   <p class="lab">Câu định nghĩa của bạn</p><p class="dn" id="tu_cau"></p>
+   <p class="lab">Câu của bạn</p><p class="dn" id="tu_cau"></p>
    <div class="bar"><button class="btn" id="tu_moi" type="button">✓ Xong, viết phẩm chất khác</button><span class="small soft" id="tu_st">Phẩm chất đang viết tự lưu ở bên dưới.</span></div>
   </div>
   <div class="pqs" id="tu_ds"></div>
@@ -347,11 +347,10 @@ function byG(a){var o=['Quy luật nền'];a.forEach(function(x){if(o.indexOf(x.
 // Tự định nghĩa phẩm chất: 6 bước cô làm mẫu với "dũng cảm" (23/11/2026). Lưu ở khoá tk-tu-dinh-nghia (Nga duyệt 02/12/2026).
 var TU=[],tuI=-1,tuT=null,TUK=['ten','goc','ngo','tien','trong','ngoai','dau'];
 function tuGon(s){return String(s||'').trim().replace(/[.。\s]+$/,'')}
-function tuCau(o){var t=tuGon(o.ten)||'Phẩm chất này',s=t+' là';if(tuGon(o.tien))s+=', khi gặp '+tuGon(o.tien);if(tuGon(o.trong))s+=', bên trong mình '+tuGon(o.trong);if(s===t+' là')s+='…';s+='.';
+function tuCau(o){var t=tuGon(o.ten)||'Phẩm chất này',s=t+' là';if(tuGon(o.tien))s+=', khi gặp '+tuGon(o.tien);if(tuGon(o.trong))s+=', bên trong mình '+tuGon(o.trong);if(s===t+' là')s+='…';else s+='.';
  if(tuGon(o.ngoai))s+=' Bên ngoài mình '+tuGon(o.ngoai)+'.';if(tuGon(o.ngo))s+=' Không phải '+tuGon(o.ngo)+'.';if(tuGon(o.dau))s+=' Dấu hiệu: '+tuGon(o.dau)+'.';if(tuGon(o.goc))s+=' Gốc: '+tuGon(o.goc)+'.';return s}
 // Khi chưa gõ gì: hiện khung câu và mẫu "dũng cảm" của cô để người dùng hình dung (Nga góp ý 02/12/2026).
-function tuMau(){var p=$('tu_cau');p.textContent='';p.appendChild(mk('span','small soft','Khung: [Phẩm chất] là, khi gặp [trở ngại / bối cảnh], bên trong mình [giữ điều gì với chính mình]. Bên ngoài mình [làm hoặc từ chối điều gì cho người khác]. Không phải [ngộ nhận]. Dấu hiệu: [một việc đếm được].'));p.appendChild(mk('br'));p.appendChild(mk('br'));
- p.appendChild(mk('span','','Mẫu của cô: Dũng cảm là, khi gặp trở ngại, bên trong mình dám sống nhất quán với giá trị của mình, kể cả từ chối điều vi phạm thân tâm trí. Bên ngoài mình dám lên tiếng để bảo vệ người khác, càng nhiều người càng tốt. Không phải đánh đấm hay liều. Dấu hiệu: hôm nay mình dám nói “không” với một việc trái giá trị của mình.'))}
+function tuMau(){var p=$('tu_cau');p.textContent='';p.appendChild(mk('span','small soft','Câu của bạn sẽ hiện ở đây khi bạn điền.'))}
 function tuHien(o){if(o&&tuGon(o.ten))$('tu_cau').textContent=tuCau(o);else tuMau()}
 function tuForm(){var o={};TUK.forEach(function(k){o[k]=$('tu_'+k).value});return o}
 function tuDien(o){TUK.forEach(function(k){$('tu_'+k).value=(o&&o[k])||''});tuHien(o)}
