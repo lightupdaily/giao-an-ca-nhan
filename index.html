@@ -58,6 +58,7 @@ textarea{resize:vertical;min-height:64px}
 .cnt button{width:46px;height:46px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:22px;cursor:pointer}
 .cnt output{font-size:26px;font-weight:700;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
 .homnay .hn{font-family:var(--head,inherit);font-size:20px;font-weight:700;margin:0}.xemcu{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff4c2;border-radius:10px;padding:8px 12px;margin-top:8px}
+.xemthe{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;display:grid;gap:8px}#xem_ngay{max-width:220px;margin-top:6px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar input{flex:1 1 170px;width:auto}
 .hint{background:var(--paper);border-radius:8px;padding:12px;display:grid;gap:6px}
 .st{min-height:24px;color:var(--moss);font-weight:600;font-size:14px}.st.bad{color:#b3261e}
@@ -257,7 +258,7 @@ textarea{resize:vertical;min-height:64px}
    <p class="st" id="st3" role="status"></p>
  </div>
  </div>
- <div class="block"><h2>Những ngày đã viết</h2><div class="days" id="days"></div></div>
+ <div class="block"><h2>Xem lại từng ngày</h2><p class="soft small">Chọn ngày trên lịch, hoặc bấm vào một ngày trong danh sách bên dưới.</p><input type="date" id="xem_ngay" aria-label="Chọn ngày để xem lại"><div class="xemthe" id="xem_the" hidden></div><div class="days" id="days"></div></div>
 </section>
 <section class="view" id="v4" role="tabpanel" aria-labelledby="t4" hidden>
  <div class="card"><h3>Dùng một ngày thế nào</h3><ol class="small">
@@ -399,7 +400,17 @@ function nhan(){var t=iso(new Date());$('ngay_lb').textContent=(cur===t?'Hôm na
 $('ve_nay').onclick=function(){open(iso(new Date()))};
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible')return;var t=iso(new Date());if(t!==homNay){var dang=cur===homNay;homNay=t;if(dang)open(t)}nhan()});
 
-$('copy').onclick=function(){var D=TKD(),L=['#Ngày '+Math.max(1,soNgay(D,cur))+' · Giáo án cá nhân · '+vn(cur)];if(d.nt)L.push('Nhận thức dẫn đường: '+d.nt);if(d.la)L.push('Hôm nay tôi chọn LÀ '+d.la+(d.bang?', biểu hiện bằng: '+d.bang.replace(/\.$/,''):'')+'.');d.bcs.forEach(function(e){if(!e.bc)return;L.push((e.dam?'★ ':'')+'Lúc '+e.t+', '+(e.bc.charAt(0).toLowerCase()+e.bc.slice(1)).replace(/\.$/,'')+'.'+(e.la?' Tôi chọn LÀ '+e.la+'.':'')+(e.rv?' '+e.rv:''))});if(d.bc)L.push(d.bc+(d.chon?' Tôi đã chọn: '+d.chon:''));if(d.vui)L.push('Tôi vui vì '+d.vui.replace(/^tôi vui vì\s*/i,'').replace(/\.$/,'')+', và niềm vui đó là phần thưởng trong lương tâm.');var t=L.join('\n\n');
+// Xem lại một ngày ngay trong tab Tổng kết, chỉ đọc; muốn sửa mới mở sang tab Giáo án (Nga góp ý 02/12/2026).
+function xemNgay(k){if(!k)return;var D=TKD(),x=D[k],b=$('xem_the');b.textContent='';b.hidden=false;$('xem_ngay').value=k;
+ var L=x?chuyen(norm(x),k,D).slice(1):[];b.appendChild(mk('p','lab',thu(k)+(L.length?' · Ngày '+Math.max(1,soNgay(D,k)):'')));
+ if(!L.length)b.appendChild(mk('p','soft','Ngày này chưa viết gì.'));else L.forEach(function(s){b.appendChild(mk('p','',s))});
+ var bar=mk('div','bar'),s=mk('button','btn sun',k===iso(new Date())?'Viết tiếp hôm nay':(L.length?'Sửa ngày này':'Viết bù ngày này')),c=mk('button','btn','Sao chép'),z=mk('button','btn','Đóng');s.type=c.type=z.type='button';
+ s.onclick=function(){open(k);go('giao-an');scrollTo(0,0)};z.onclick=function(){b.hidden=true;$('xem_ngay').value=''};
+ c.onclick=function(){var t=chuyen(norm(D[k]),k,D).join('\n\n');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){c.textContent='Đã chép'}).catch(function(){});};
+ if(L.length)bar.appendChild(c);bar.insertBefore(s,bar.firstChild);bar.appendChild(z);b.appendChild(bar);b.scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('xem_ngay').max=iso(new Date());$('xem_ngay').onchange=function(){if(this.value)xemNgay(this.value)};
+function chuyen(x,day,D){var L=['#Ngày '+Math.max(1,soNgay(D,day))+' · Giáo án cá nhân · '+vn(day)];if(x.nt)L.push('Nhận thức dẫn đường: '+x.nt);if(x.la)L.push('Hôm nay tôi chọn LÀ '+x.la+(x.bang?', biểu hiện bằng: '+x.bang.replace(/\.$/,''):'')+'.');x.bcs.forEach(function(e){if(!e.bc)return;L.push((e.dam?'★ ':'')+'Lúc '+e.t+', '+(e.bc.charAt(0).toLowerCase()+e.bc.slice(1)).replace(/\.$/,'')+'.'+(e.la?' Tôi chọn LÀ '+e.la+'.':'')+(e.rv?' '+e.rv:''))});if(x.bc)L.push(x.bc+(x.chon?' Tôi đã chọn: '+x.chon:''));if(x.vui)L.push('Tôi vui vì '+x.vui.replace(/^tôi vui vì\s*/i,'').replace(/\.$/,'')+', và niềm vui đó là phần thưởng trong lương tâm.');return L}
+$('copy').onclick=function(){var D=TKD(),L=chuyen(d,cur,D);var t=L.join('\n\n');
  try{navigator.clipboard.writeText(t).then(function(){st('Đã chép, dán vào Zalo hay ghi chú đều được')},function(){st('Trình duyệt chưa cho chép',true)})}catch(e){st('Trình duyệt chưa cho chép',true)}};
 var tkKieu='tuan';
 function TKD(){var o=Object.assign({},S.days);if(!empty(d))o[cur]=d;return o}
@@ -512,7 +523,7 @@ document.querySelectorAll('.tkk').forEach(function(b){b.onclick=function(){tkKie
 function drawDays(){var ks=Object.keys(S.days).sort().reverse(),b=$('days');b.textContent='';
  drawTK(S.days);tkFill();drawNhac(TKD());hienLanTai();
  if(!ks.length){b.appendChild(mk('p','soft','Ngày đầu tiên bạn viết sẽ hiện ở đây.'));return}
- ks.forEach(function(k){var x=S.days[k],e=mk('button');e.type='button';e.appendChild(mk('span','',vn(k)));e.appendChild(mk('span','',x.la||'(chưa chọn)'));e.appendChild(mk('span','n soft','nhớ '+x.nho+' · thắp '+x.thap+(x.bcs.length?' · '+x.bcs.length+' bối cảnh':'')));e.onclick=function(){open(k);go('giao-an')};b.appendChild(e)})}
+ ks.forEach(function(k){var x=S.days[k],e=mk('button');e.type='button';e.appendChild(mk('span','',vn(k)));e.appendChild(mk('span','',x.la||'(chưa chọn)'));e.appendChild(mk('span','n soft','nhớ '+x.nho+' · thắp '+x.thap+(x.bcs.length?' · '+x.bcs.length+' bối cảnh':'')));e.onclick=function(){xemNgay(k)};b.appendChild(e)})}
 $('xuat').onclick=function(){save();var blob=new Blob([JSON.stringify({loai:'giao-an-ca-nhan',phien_ban:1,xuat_luc:new Date().toISOString(),ten:S.ten,tk:S.tk,days:S.days},null,1)],{type:'application/json'});var a=mk('a');a.href=URL.createObjectURL(blob);a.download='giao-an-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);S.saoluu=iso(new Date());ghi();hienLanTai();st('Đã tải bản sao lưu '+Object.keys(S.days).length+' ngày. Cất file vào Zalo "Cloud của tôi", Google Drive hoặc iCloud.',false,'st2')};
 function hienLanTai(){var e=$('lanTai');if(e)e.textContent=S.saoluu?'Lần tải gần nhất: '+vn(S.saoluu)+'.':'Chưa tải bản sao lưu lần nào.'}
 $('nhap').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.loai!=='giao-an-ca-nhan'||!o.days)throw 0;var moi=0,trung=[];Object.keys(o.days).forEach(function(k){if(!/^\d{4}-\d\d-\d\d$/.test(k))return;if(S.days[k]&&JSON.stringify(S.days[k])!==JSON.stringify(norm(o.days[k])))trung.push(k);else if(!S.days[k])moi++});
