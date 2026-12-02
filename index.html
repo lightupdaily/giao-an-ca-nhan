@@ -515,7 +515,10 @@ var hoiCai=null;addEventListener('beforeinstallprompt',function(e){e.preventDefa
 $('cai').onclick=function(){if(hoiCai){hoiCai.prompt();hoiCai=null;$('cai').classList.add('hide')}};
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('caidat').classList.add('hide');
 drawPC();drawNT();tuNap();d=norm(S.days[cur]);fill();show(location.hash.slice(1)||(coSan?'giao-an':'pham-chat'));
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(function(){});
+// Tự nhận bản mới (02/12/2026): mỗi lần mở lại app thì hỏi bản mới; có bản mới thì lưu rồi tải lại một lần.
+if('serviceWorker' in navigator&&location.protocol!=='file:'){var coSW=!!navigator.serviceWorker.controller,daTai=false;
+ navigator.serviceWorker.register('sw.js').then(function(r){document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')r.update().catch(function(){})})}).catch(function(){});
+ navigator.serviceWorker.addEventListener('controllerchange',function(){if(!coSW||daTai)return;daTai=true;try{save()}catch(e){}location.reload()})}
 })();
 </script>
 </body>
