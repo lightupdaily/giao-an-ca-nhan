@@ -19,8 +19,57 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Giáo án cá nhân">
 <style>
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(newsreader-i-vi.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(newsreader-i-lx.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(newsreader-i-la.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(newsreader-n-vi.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(newsreader-n-lx.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(newsreader-n-la.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* App tặng: một file, chạy không cần mạng sau lần mở đầu, giáo án chỉ nằm trong máy người dùng. Màu tím–vàng–rêu Nga duyệt 16/11/2026. */
-:root{--bg:#f8f5fb;--paper:#fff;--fg:#33283f;--soft:#665a73;--line:#d9cce6;--accent:#4f3f63;--on:#fff;--sun:#ffd51e;--onsun:#4f3f63;--sunbg:#fff6cf;--moss:#4f6649;--night:#ece4f4;--display:Georgia,"Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{--bg:#f8f5fb;--paper:#fff;--fg:#33283f;--soft:#665a73;--line:#d9cce6;--accent:#4f3f63;--on:#fff;--sun:#ffd51e;--onsun:#4f3f63;--sunbg:#fff6cf;--moss:#4f6649;--night:#ece4f4;--display:"Newsreader",Georgia,"Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#1d1724;--paper:#28202f;--fg:#efe8f5;--soft:#b9abc8;--line:#4b3f59;--accent:#cdb7e2;--on:#241b2e;--sunbg:#3a331b;--moss:#a9c4a0;--night:#31273d;color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -507,9 +556,9 @@ function veThiep1(o,H,doThu,lech){var W=1080,c=document.createElement('canvas');
  x.lineWidth=10;x.strokeStyle='#4f3f63';rr(40,40,W-80,H-80,40);x.stroke();x.lineWidth=4;x.strokeStyle='#7c678e';rr(64,64,W-128,H-128,30);x.stroke();
  var y=110+(lech||0);y=veDen(x,W/2,y)+70;x.textAlign='center';
  x.fillStyle='#4f6649';x.font='600 40px system-ui,sans-serif';x.fillText(o.tren,W/2,y);y+=62;
- if(o.ten){x.fillStyle='#665a73';x.font='32px system-ui,sans-serif';x.fillText('trao cho',W/2,y);y+=92;x.fillStyle='#4f3f63';x.font='bold 88px Georgia,serif';x.fillText(o.ten,W/2,y);y+=66}
+ if(o.ten){x.fillStyle='#665a73';x.font='32px system-ui,sans-serif';x.fillText('trao cho',W/2,y);y+=92;x.fillStyle='#4f3f63';x.font='bold 88px "Newsreader",Georgia,serif';x.fillText(o.ten,W/2,y);y+=66}
  x.fillStyle='#665a73';x.font='32px system-ui,sans-serif';x.fillText(o.nhanTruoc,W/2,y);y+=110;
- var fs=118;x.font='bold '+fs+'px Georgia,serif';while(x.measureText(o.nhan).width>860&&fs>60){fs-=6;x.font='bold '+fs+'px Georgia,serif'}
+ var fs=118;x.font='bold '+fs+'px "Newsreader",Georgia,serif';while(x.measureText(o.nhan).width>860&&fs>60){fs-=6;x.font='bold '+fs+'px "Newsreader",Georgia,serif'}
  var tw=x.measureText(o.nhan).width;x.fillStyle='#ffd51e';x.fillRect(W/2-tw/2-10,y-fs*0.28,tw+20,fs*0.32);x.fillStyle='#4f3f63';x.fillText(o.nhan,W/2,y);y+=74;if(o.them&&o.them.length){var tf=40;x.font='600 '+tf+'px system-ui,sans-serif';var ts='và thắp thêm: '+o.them.join(' · ');while(x.measureText(ts).width>860&&tf>26){tf-=2;x.font='600 '+tf+'px system-ui,sans-serif'}x.fillStyle='#4f6649';x.fillText(ts,W/2,y-8);y+=58}
  function wrap(t,font,color,max){x.font=font;x.fillStyle=color;var ws=t.split(' '),l='',ls=[];ws.forEach(function(w){var s=l?l+' '+w:w;if(x.measureText(s).width>820){ls.push(l);l=w}else l=s});if(l)ls.push(l);ls.slice(0,max).forEach(function(s,i){x.fillText(i===max-1&&ls.length>max?s+'…':s,W/2,y);y+=50});y+=16}
  (o.dong||[]).forEach(function(d){if(d&&d[0])wrap(d[0],d[1],d[2],d[3])});
@@ -519,9 +568,9 @@ function veThiep1(o,H,doThu,lech){var W=1080,c=document.createElement('canvas');
  if(HIEN_LINK){x.font='24px system-ui,sans-serif';x.fillText('lightupdaily.github.io/giao-an-ca-nhan',W/2,H-64)}
  return c}
 var thiepLoai='ngay';
-function moThiep(loai){thiepLoai=loai;var dl=$('thiep');veLai();if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
+function moThiep(loai){thiepLoai=loai;var dl=$('thiep');veLai();if(document.fonts&&document.fonts.load)Promise.all(['bold 88px Newsreader','italic 38px Newsreader'].map(function(f){return document.fonts.load(f,'Bối cảnh')})).then(veLai,function(){});if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
 function vuiGon(s){s=(s||'').trim().replace(/^tôi vui,?\s*vì\s*/i,'').replace(/[.。]+$/,'');return s?s.charAt(0).toLowerCase()+s.slice(1):''}
-function veLai(){var D=TKD(),c,M='italic 38px Georgia,serif';
+function veLai(){var D=TKD(),c,M='italic 38px "Newsreader",Georgia,serif';
  if(thiepLoai==='ngay'){var nt=(d.nt||'').trim().replace(/[.。]+$/,''),v=!!nt,dong=nt?[['Tôi vui vì đã nhận ra','32px system-ui,sans-serif','#665a73',1],['“'+nt+'”',M,'#33283f',3]]:[];var dem={};d.bcs.forEach(function(e){var n=(e.la||'').trim();if(n)dem[n]=(dem[n]||0)+1});var chinh=(d.la||'').trim()||Object.keys(dem).sort(function(a,b){return dem[b]-dem[a]})[0]||'';var them=Object.keys(dem).filter(function(n){return tkNorm(n)!==tkNorm(chinh)});
   c=veThiep({tren:'#Ngày '+Math.max(1,soNgay(D,cur)),ten:TEN(),nhanTruoc:'hôm nay đã sống phẩm chất',nhan:chinh||'…',them:them,dong:dong,vui:v,duoi:vn(cur)+' · Giáo án cá nhân'})}
  else{var r=tongKet(D,tkKieu,tkOff),top=Object.keys(r.la).sort(function(a,b){return r.la[b]-r.la[a]})[0],tk=tkGet(tkKey())||{},dong=[[r.ngay+' ngày giữ giáo án · '+r.dam+' lần tô đậm','600 32px system-ui,sans-serif','#4f6649',1]];
