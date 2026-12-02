@@ -355,7 +355,9 @@ function tuMau(){var p=$('tu_cau');p.textContent='';p.appendChild(mk('span','sma
 function tuHien(o){if(o&&tuGon(o.ten))$('tu_cau').textContent=tuCau(o);else tuMau()}
 function tuForm(){var o={};TUK.forEach(function(k){o[k]=$('tu_'+k).value});return o}
 function tuDien(o){TUK.forEach(function(k){$('tu_'+k).value=(o&&o[k])||''});if(typeof tuGoiY==='function')tuGoiY();tuHien(o)}
-function tuOpts(){opts('la_pick',PC.concat(TU.filter(function(o){return tuGon(o.ten)})),function(p){return p.ten})}
+// Danh sách phẩm chất xếp theo abc tiếng Việt cho dễ tìm (Nga dặn 02/12/2026).
+function abc(a,f){return a.slice().sort(function(x,y){return String(f(x)).localeCompare(String(f(y)),'vi')})}
+function tuOpts(){var co={},ds=[];PC.concat(TU).forEach(function(o){var t=tuGon(o.ten),k=t.toLowerCase();if(t&&!co[k]){co[k]=1;ds.push({ten:t})}});opts('la_pick',abc(ds,function(p){return p.ten}),function(p){return p.ten})}
 function tuLuu(){tkSet('tk-tu-dinh-nghia',{items:TU});$('tu_st').textContent='Đã tự lưu ở bên dưới · '+hm()}
 function tuVe(){var box=$('tu_ds');box.textContent='';TU.forEach(function(o,i){if(!tuGon(o.ten))return;var dd=mk('details','pq'),b=mk('div','pqb');dd.appendChild(mk('summary','',tuGon(o.ten)+' · của tôi'));b.appendChild(mk('p','dn',tuCau(o)));
   chonBtn(b,function(){var thay=d.la&&d.la!==tuGon(o.ten);pick({ten:tuGon(o.ten),viec:tuGon(o.dau)});return thay});
@@ -373,7 +375,7 @@ var TU_PH0={};['goc','ngo','tien','trong','ngoai','dau'].forEach(function(k){TU_
 function tuKhung(t){t=tuGon(t).toLowerCase();return KHUNG.filter(function(x){return x.ten.toLowerCase()===t})[0]}
 function tuGoiY(){var k=tuKhung($('tu_ten').value),g=$('tu_goi');['goc','ngo','tien','trong','ngoai','dau'].forEach(function(f){$('tu_'+f).placeholder=k?'Gợi ý: '+k[f]:TU_PH0[f]});
  g.hidden=!k;if(k)$('tu_goi_t').textContent='Gợi ý cho “'+k.ten+'” từ lớp của cô đang hiện mờ trong các ô. Thấy ổn thì dùng luôn, hoặc viết lại bằng lời của bạn.'}
-(function(){var dl=mk('datalist');dl.id='tu_ds_goi';KHUNG.forEach(function(x){var o=mk('option');o.value=x.ten;dl.appendChild(o)});document.body.appendChild(dl);$('tu_ten').setAttribute('list','tu_ds_goi');
+(function(){var dl=mk('datalist');dl.id='tu_ds_goi';abc(KHUNG,function(x){return x.ten}).forEach(function(x){var o=mk('option');o.value=x.ten;dl.appendChild(o)});document.body.appendChild(dl);$('tu_ten').setAttribute('list','tu_ds_goi');
  $('tu_ten').addEventListener('input',tuGoiY);
  $('tu_dung').onclick=function(){var k=tuKhung($('tu_ten').value);if(!k)return;['goc','ngo','tien','trong','ngoai','dau'].forEach(function(f){var e=$('tu_'+f);if(!e.value.trim())e.value=k[f]});$('tu_ten').value=k.ten;$('tu_dau').dispatchEvent(new Event('input'));$('tu_goi').hidden=true}})();
 // Nút "Chọn cho hôm nay" trong thẻ: điền vào giáo án HÔM NAY, ở yên chỗ đang đọc (Nga duyệt 02/12/2026).
