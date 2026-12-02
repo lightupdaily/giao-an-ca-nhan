@@ -70,6 +70,7 @@ textarea{resize:vertical;min-height:64px}
 .btn.mini{min-height:34px;padding:4px 12px;font-size:14px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar input{flex:1 1 170px;width:auto}
 .hint{background:var(--paper);border-radius:8px;padding:12px;display:grid;gap:6px}
+#ten_nhac{color:#b3261e;margin:0}
 .st{min-height:24px;color:var(--moss);font-weight:600;font-size:14px}.st.bad{color:#b3261e}
 @media (prefers-color-scheme:dark){.st.bad{color:#ffb4ab}}
 .days{display:grid}.days button{display:grid;grid-template-columns:100px 1fr auto;gap:12px;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px 0;cursor:pointer;min-width:0}
@@ -158,7 +159,7 @@ textarea{resize:vertical;min-height:64px}
 
 <div class="card" id="chao" hidden>
  <h2>Chào bạn</h2>
- <div class="f"><label for="ten">Bạn muốn được gọi là gì? (không bắt buộc)</label><input type="text" id="ten" autocomplete="given-name"></div>
+ <div class="f"><label for="ten">Bạn muốn được gọi là gì?</label><input type="text" id="ten" autocomplete="given-name" placeholder="Ví dụ: Trúc Nga"><p class="small bad" id="ten_nhac" hidden>Nhập tên để bắt đầu nhé. Tên sẽ hiện trên giáo án và thiệp của bạn.</p></div>
  <button class="btn sun" id="batdau" type="button">Bắt đầu</button>
 </div>
 
@@ -333,8 +334,8 @@ var coSan=doc();
 if(!ok){st('Trình duyệt này đang chặn lưu (có thể do chế độ ẩn danh). Bạn vẫn viết được, nhưng đóng trang là mất. Hãy chép thành chữ trước khi đóng.',true)}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 function chao(){$('tieude').textContent=S.ten?'Giáo án của '+S.ten:'Giáo án cá nhân'}
-if(!coSan&&ok){$('chao').hidden=false}
-$('batdau').onclick=function(){S.ten=$('ten').value.trim();ghi();$('chao').hidden=true;chao();go('giao-an')};
+if(!S.ten&&ok){$('chao').hidden=false}
+$('batdau').onclick=function(){var t=$('ten').value.trim();if(!t){$('ten_nhac').hidden=false;$('ten').focus();return}$('ten_nhac').hidden=true;S.ten=t;ghi();$('chao').hidden=true;chao();go('giao-an')};$('ten').addEventListener('keydown',function(e){if(e.key==='Enter')$('batdau').click()});
 chao();
 function show(h){var v=h==='giao-an'?2:h==='hanh-trinh'?3:h==='huong-dan'?4:1;[1,2,3,4].forEach(function(i){$('v'+i).hidden=i!==v;$('t'+i).setAttribute('aria-selected',i===v)});if(v===3)drawDays();if(v===4&&typeof hienLanTai==='function')hienLanTai()}
 function go(h){var ts=$('than_sua');if(ts&&!ts.hidden){ts.hidden=true;thanVe()}if(location.hash.slice(1)!==h)location.hash=h;show(h);scrollTo(0,0)}
