@@ -1,5 +1,5 @@
-// Bản c7156737cc: đổi nội dung là đổi tên kho, máy người dùng tự nhận bản mới ở lần mở sau.
-const KHO='giao-an-c7156737cc',TEP=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+// Bản d106fa1a4f: đổi nội dung là đổi tên kho, máy người dùng tự nhận bản mới ở lần mở sau.
+const KHO='giao-an-d106fa1a4f',TEP=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(KHO).then(c=>c.addAll(TEP)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==KHO).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;

@@ -124,6 +124,8 @@ textarea{resize:vertical;min-height:64px}
 .nq>summary{font-family:var(--body);font-size:16px;font-weight:600;line-height:1.4}
 .tkngay p{background:var(--paper);border-radius:6px;padding:8px 12px;font-weight:600;color:var(--accent);margin-bottom:6px}
 .linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;font-size:14px;cursor:pointer;padding:8px 4px;min-height:40px}
+.thiep{max-width:520px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);padding:16px}
+.thiep::backdrop{background:rgba(30,20,40,.5)}
 .tn{font-family:"Snell Roundhand","Segoe Script",cursive;font-size:28px;text-align:right;color:var(--accent);margin-top:32px}
 .hide,[hidden]{display:none!important}
 @media(max-width:760px){table.pc,table.pc tbody,table.pc tr,table.pc td,table.pc tbody th{display:block;width:100%!important}table.pc thead{display:none}table.pc tbody tr{border:1px solid var(--line);border-radius:12px;margin-bottom:16px;padding:14px 16px}table.pc th,table.pc td{border:0;padding:6px 0}table.pc .lab{display:block}}
@@ -156,6 +158,7 @@ textarea{resize:vertical;min-height:64px}
 
 <section class="view" id="v2" role="tabpanel" aria-labelledby="t2" hidden>
  <p class="nhac small">Tôi là sinh linh đang tiến hoá thành Quang thân. Ở mỗi bối cảnh, tôi hỏi: điều mình làm có tăng thể sáng không? Hôm nay tôi chọn LÀ một phẩm chất. <a href="#pham-chat">Xem định nghĩa và mục đích</a></p>
+ <p class="nhac small" id="nhacTK" hidden></p>
  <details class="mau" id="mau"><summary>MẪU THAM KHẢO: GIÁO ÁN CÁ NHÂN MỘT NGÀY</summary>
   <div class="maub">
    <p class="small soft">Mẫu dựng từ chính các ví dụ cô Hồng đưa trong lớp (buổi 8 và buổi 17).</p>
@@ -194,7 +197,7 @@ textarea{resize:vertical;min-height:64px}
    <div class="f"><label for="chon">Tôi đã chọn</label><textarea id="chon" data-k="chon" placeholder="Ví dụ: Tôi chọn LÀ bình an: thở một hơi rồi cùng con lau."></textarea></div>
    <div class="f"><label for="nhodau">Nhờ</label><input type="text" id="nhodau" data-k="nhodau" placeholder="Ví dụ: Nhờ chữ BỐI CẢNH dán ở tủ lạnh." autocomplete="off"></div>
    </details>
-   <div class="f"><label for="vui">Tối nay: Tôi vui vì…</label><p class="small soft">Gợi ý: hôm nay mình làm được điều gì, cảm nhận trong lòng ra sao.</p><div class="bar"><button class="btn sun" id="mic2" type="button">🎤 Bấm để nói</button><span class="small soft" id="micst2" aria-live="polite"></span></div><textarea id="vui" rows="4" data-k="vui" placeholder="Ví dụ: Tôi vui vì sáng nay đã hỏi con lo điều gì thay vì giục, con kể hết và hai mẹ con cùng hiểu lại chữ bị chê. Lòng mình thấy ấm."></textarea><p class="luong">…và niềm vui đó là <b>phần thưởng trong lương tâm</b>.</p></div>
+   <div class="f"><label for="vui">Tối nay: Tôi vui vì…</label><p class="small soft">Gợi ý: hôm nay mình làm được điều gì, cảm nhận trong lòng ra sao.</p><div class="bar"><button class="btn sun" id="mic2" type="button">🎤 Bấm để nói</button><span class="small soft" id="micst2" aria-live="polite"></span></div><textarea id="vui" rows="4" data-k="vui" placeholder="Ví dụ: Tôi vui vì sáng nay đã hỏi con lo điều gì thay vì giục, con kể hết và hai mẹ con cùng hiểu lại chữ bị chê. Lòng mình thấy ấm."></textarea><p class="luong">…và niềm vui đó là <b>phần thưởng trong lương tâm</b>.</p><button class="btn" id="mkThiep" type="button">🎴 Tạo thiệp hôm nay</button></div>
   </div>
   <div class="bar"><button class="linkbtn" id="copy" type="button">Sao chép để gửi</button></div>
  </form>
@@ -211,6 +214,7 @@ textarea{resize:vertical;min-height:64px}
    <div class="bar"><button class="btn sun" id="mic" type="button">🎤 Bấm để nói</button><span class="small soft" id="micst" aria-live="polite"></span></div>
    <textarea id="tk_cam" rows="7" aria-labelledby="tkh" placeholder="Ví dụ: Tuần này mình thấy nhẹ lòng hơn. Lúc hỏi con trước khi giục, con kể hết, mình thấy ấm trong lòng, đó là phần thưởng trong lương tâm. Mình sẽ phát huy việc hỏi trước rồi cùng con định nghĩa lại. Tuần tới mình muốn lên trình thích nghi: khi kế hoạch đổi, mình hỏi “vậy mình làm gì vui nhỉ?”."></textarea>
    <p class="luong">…và niềm vui đó là <b>phần thưởng trong lương tâm</b>.</p>
+   <button class="btn" id="mkThiepK" type="button">🎴 Tạo thiệp tuần này</button>
    <p class="st" id="st3" role="status"></p>
  </div>
  </div>
@@ -231,6 +235,12 @@ textarea{resize:vertical;min-height:64px}
 
 <p class="nguon" style="margin-top:36px"><b>Nguồn tham khảo:</b> lớp Khoa học Tâm thức của cô Nhất Phương Hồng. Nếu bạn cũng hiếu kỳ vì sao mọi điều trong cuộc sống đều có thể gọi tên và đúc thành công thức, và muốn mình lên trình mỗi ngày, mời bạn cùng Nga học ở lớp của cô nhé.</p>
 <p class="small soft">Hiểu người khác không có nghĩa là chịu đựng bạo hành; đau ốm thì vẫn đi khám.</p>
+<dialog id="thiep" class="thiep"><div class="block"><h3>Thiệp của bạn</h3>
+ <div id="th_chon" class="f"><label for="th_dam">Khoảnh khắc tô đậm đưa vào thiệp</label><select id="th_dam"></select></div>
+ <label class="small"><input type="checkbox" id="th_vui" checked> Đưa câu “Tôi vui vì…” / cảm nhận vào thiệp</label>
+ <img id="th_img" alt="Thiệp giáo án cá nhân" style="width:100%;border-radius:12px;border:1px solid var(--line)">
+ <p class="small soft">Trên điện thoại: bấm Chia sẻ để gửi Zalo, Facebook, hoặc nhấn giữ ảnh để lưu.</p>
+ <div class="bar"><button class="btn sun" id="th_chia" type="button">Chia sẻ</button><button class="btn" id="th_tai" type="button">Tải ảnh</button><button class="btn" id="th_dong" type="button">Đóng</button></div></div></dialog>
 <div class="anto" id="anto"><p class="lab">🔒 Giáo án của bạn được giữ thế nào</p><p class="small">Đây là cuốn giáo án của riêng bạn. Mọi điều bạn viết <b>chỉ nằm trên máy của bạn</b>.</p><ul class="small">
  <li>App không có tài khoản, không gửi giáo án đi đâu. Người tặng app cũng không xem được.</li>
  <li>Bấm 🎤 để nói thì giọng nói đi qua dịch vụ nghe của Google hoặc Apple để thành chữ. Muốn kín hoàn toàn thì gõ tay.</li>
@@ -312,10 +322,61 @@ $('prev').onclick=function(){open(shift(cur,-1))};$('next').onclick=function(){o
 $('copy').onclick=function(){var t='GIÁO ÁN CÁ NHÂN '+vn(cur)+'\n\nSÁNG\n1. Nhận thức dẫn đường: '+d.nt+'\n2. Hôm nay tôi LÀ: '+d.la+'\n3. Tôi biểu hiện bằng: '+d.bang+'\n\nTRONG NGÀY'+d.bcs.map(function(e,i){return '\nBỐI CẢNH '+(i+1)+' ('+e.t+')'+(e.dam?' ★':'')+': '+e.bc+' → LÀ '+e.la+'. Review: '+e.rv}).join('')+'\n\nTỐI\n4. Nhớ chủ đích '+d.nho+' lần, thắp đèn '+d.thap+' lần. Phẩm chất khác: '+d.khac+(d.bc?'\nBối cảnh đáng nhớ nhất: '+d.bc+'\nTôi đã chọn: '+d.chon+'\nNhờ: '+d.nhodau:'')+'\n6. Tôi vui vì làm được: '+d.vui+', và niềm vui đó là phần thưởng trong lương tâm.';
  try{navigator.clipboard.writeText(t).then(function(){st('Đã chép, dán vào Zalo hay ghi chú đều được')},function(){st('Trình duyệt chưa cho chép',true)})}catch(e){st('Trình duyệt chưa cho chép',true)}};
 var tkKieu='tuan';
+function TKD(){var o=Object.assign({},S.days);if(!empty(d))o[cur]=d;return o}
+function TEN(){return S.ten||''}
+function LUU(bl,n){var a=mk('a');a.href=URL.createObjectURL(bl);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+var tkOff=0,HIEN_LINK=false;
+var GOI={tuan:['Niềm hạnh phúc trong lương tâm tuần này ra sao?','Thứ tự ưu tiên nào của mình đã thay đổi?','Mình sẽ phát huy điều gì?','Tuần tới mình muốn lên trình phẩm chất nào?'],
+ thang:['Phẩm chất nào đã thành thói quen, không cần nhắc nữa?','Điều gì trước đây là vấn đề, giờ không còn thấy là vấn đề?','Thứ tự ưu tiên nào đã đổi?','Tháng tới mình muốn lên trình điều gì?'],
+ nam:['Mình của năm ngoái và mình bây giờ khác nhau thế nào?','Định nghĩa nào của mình đã đổi: về con, về mình, về hạnh phúc?','Khoảnh khắc nào trong năm mình muốn giữ mãi?','Năm tới mình muốn LÀ ai?']};
+var PH={tuan:'Ví dụ: Tuần này mình nhẹ lòng hơn. Lúc nghe ra má vì thương mà trách, mình thấy ấm trong lòng, đó là phần thưởng trong lương tâm. Mình sẽ phát huy việc nghe trước rồi mới nói. Tuần tới mình muốn lên trình thích nghi.',
+ thang:'Ví dụ: Tháng này hỏi con trước khi trách đã thành thói quen. Con làm đổ đồ, mình không còn nóng mặt. Mình bớt giờ điện thoại buổi tối để đọc cùng con. Tháng tới mình muốn lên trình bền chí.',
+ nam:'Ví dụ: Năm ngoái mình hay tự trách, năm nay mình biết ghi nhận mình. Định nghĩa của mình về con đã đổi: con là quặng mỏ châu ngọc, không phải đứa trẻ cần sửa. Năm tới mình muốn LÀ người mẹ bình an.'};
+function tkFillGoi(){var u=document.querySelector('.goi');if(u){u.textContent='';GOI[tkKieu].forEach(function(s){u.appendChild(mk('li','',s))})}$('tk_cam').placeholder=PH[tkKieu];$('mkThiepK').textContent='🎴 Tạo thiệp '+tkW()[0]}
+function tkXem(k,o){tkKieu=k;tkOff=o;document.querySelectorAll('.tkk').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===k)});go('hanh-trinh');tkFill();drawTK(TKD())}
+function drawNhac(D){var e=$('nhacTK');if(!e)return;var t=new Date(),out=null;
+ function chua(k,o){var r=tongKet(D,k,o);if(!r.ngay)return false;var x=tkGet('tk-'+k+'-'+r.from);return !(x&&x.cam&&x.cam.trim())}
+ if(t.getMonth()===0&&t.getDate()<=15&&chua('nam',1))out=['nam',1,'Năm '+(t.getFullYear()-1)+' đã xong'];
+ else if(t.getDate()<=7&&chua('thang',1))out=['thang',1,'Tháng trước đã xong'];
+ else if(t.getDay()===0&&t.getHours()>=18&&chua('tuan',0))out=['tuan',0,'Tối Chủ nhật rồi'];
+ else if(chua('tuan',1))out=['tuan',1,'Tuần qua đã xong'];
+ e.hidden=!out;e.textContent='';if(!out)return;e.appendChild(document.createTextNode('🕯️ '+out[2]+'. '));var a=mk('button','linkbtn','Bấm để nhìn lại (1 phút)');a.type='button';a.onclick=function(){tkXem(out[0],out[1])};e.appendChild(a)}
+function soNgay(D,k){return Object.keys(D).filter(function(x){return x<=k}).length}
+function veThiep(o){var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+ var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fff6cf');g.addColorStop(1,'#ece4f4');x.fillStyle=g;x.fillRect(0,0,W,H);
+ function rr(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+ x.lineWidth=10;x.strokeStyle='#4f3f63';rr(40,40,W-80,H-80,40);x.stroke();x.lineWidth=4;x.strokeStyle='#7c678e';rr(64,64,W-128,H-128,30);x.stroke();
+ x.textAlign='center';var y=180;x.font='110px serif';x.fillText('🕯️',W/2,y);y+=80;
+ x.fillStyle='#4f6649';x.font='600 40px system-ui,sans-serif';x.fillText(o.tren,W/2,y);y+=60;
+ if(o.ten){x.fillStyle='#665a73';x.font='34px system-ui,sans-serif';x.fillText('trao cho',W/2,y);y+=100;x.fillStyle='#4f3f63';x.font='bold 96px Georgia,serif';x.fillText(o.ten,W/2,y);var tw=Math.min(x.measureText(o.ten).width,800);x.fillStyle='#ffd51e';x.fillRect(W/2-tw/2,y+18,tw,12);y+=90}
+ if(o.nhan){x.fillStyle='#33283f';x.font='36px system-ui,sans-serif';x.fillText(o.nhanTruoc||'',W/2,y);y+=70;x.font='bold 48px system-ui,sans-serif';var bw=x.measureText(o.nhan).width+80;x.fillStyle='#ffd51e';rr(W/2-bw/2,y-52,bw,76,38);x.fill();x.fillStyle='#4f3f63';x.fillText(o.nhan,W/2,y);y+=90}
+ x.font='36px system-ui,sans-serif';
+ function wrap(t,font,color,max){x.font=font;x.fillStyle=color;var ws=t.split(' '),l='',ls=[];ws.forEach(function(w){var s=l?l+' '+w:w;if(x.measureText(s).width>820){ls.push(l);l=w}else l=s});if(l)ls.push(l);ls.slice(0,max).forEach(function(s,i){x.fillText(i===max-1&&ls.length>max?s+'…':s,W/2,y);y+=52});y+=24}
+ (o.dong||[]).forEach(function(d){if(d&&y<H-230)wrap(d[0],d[1]||'36px system-ui,sans-serif',d[2]||'#33283f',d[3]||4)});
+ x.fillStyle='#665a73';x.font='28px system-ui,sans-serif';x.fillText(o.duoi,W/2,H-150);x.fillStyle='#4f3f63';x.font='italic 44px Georgia,serif';x.fillText('Trúc Nga phụng sự',W/2,H-95);
+ if(HIEN_LINK){x.fillStyle='#665a73';x.font='24px system-ui,sans-serif';x.fillText('lightupdaily.github.io/giao-an-ca-nhan',W/2,H-58)}
+ return c}
+var thiepLoai='ngay';
+function moThiep(loai){thiepLoai=loai;var dl=$('thiep');var s=$('th_dam');s.textContent='';var D=TKD();
+ if(loai==='ngay'){$('th_chon').hidden=false;s.appendChild(mk('option','','Không đưa khoảnh khắc nào'));s.options[0].value='';d.bcs.filter(function(e){return e.dam}).forEach(function(e,i){var op=mk('option','',e.t+' · '+(e.bc||'').slice(0,50));op.value=String(d.bcs.indexOf(e));s.appendChild(op);if(i===0)op.selected=true})}else $('th_chon').hidden=true;
+ veLai();if(dl.showModal)dl.showModal();else dl.setAttribute('open','')}
+function veLai(){var D=TKD(),c;
+ if(thiepLoai==='ngay'){var i=$('th_dam').value,e=i!==''?d.bcs[+i]:null,dong=[];if(e)dong.push(['★ '+(e.bc||'')+(e.la?' → LÀ '+e.la:''),'italic 38px Georgia,serif','#33283f',4]);if($('th_vui').checked&&d.vui)dong.push(['Tôi vui vì '+d.vui.replace(/^tôi vui vì\s*/i,''),'36px system-ui,sans-serif','#33283f',5]);dong.push(['…và niềm vui đó là phần thưởng trong lương tâm.','600 34px system-ui,sans-serif','#4f3f63',2]);
+  c=veThiep({tren:'#Ngày '+Math.max(1,soNgay(D,cur))+' · Giáo án cá nhân',ten:TEN(),nhanTruoc:'Hôm nay tôi LÀ',nhan:d.la||'…',dong:dong,duoi:vn(cur)+' · Giáo án cá nhân'})}
+ else{var r=tongKet(D,tkKieu,tkOff),tt=PC.filter(function(p){return p.nhom==='Năng lực tương lai'||p.nhom==='Phẩm chất châu ngọc'}),da=tt.filter(function(p){return r.la[p.ten]||r.hien[p.ten]}).length,top=Object.keys(r.la).sort(function(a,b){return r.la[b]-r.la[a]})[0],tk=tkGet(tkKey())||{},dong=[[r.ngay+' ngày giữ giáo án · '+r.dam+' lần tô đậm · '+da+'/'+tt.length+' phẩm chất trọng tâm','600 34px system-ui,sans-serif','#4f6649',2]];
+  if(tk.dep)dong.push(['★ '+tk.dep.replace(/^\d{4}-\d\d-\d\d \d\d:\d\d /,''),'italic 38px Georgia,serif','#33283f',3]);if($('th_vui').checked&&tk.cam)dong.push([tk.cam,'34px system-ui,sans-serif','#33283f',5]);dong.push(['…và niềm vui đó là phần thưởng trong lương tâm.','600 34px system-ui,sans-serif','#4f3f63',2]);
+  var ten={tuan:'Tuần',thang:'Tháng',nam:'Năm'}[tkKieu];c=veThiep({tren:ten+' '+vn(r.from)+' – '+vn(r.to)+' · Giáo án cá nhân',ten:TEN(),nhanTruoc:'Phẩm chất rèn nhiều nhất',nhan:top||'…',dong:dong,duoi:vn(r.from)+' – '+vn(r.to)+' · Giáo án cá nhân'})}
+ $('th_img').src=c.toDataURL('image/png');$('th_img').dataset.ten=(thiepLoai==='ngay'?'thiep-'+cur:'thiep-'+tkKieu+'-'+tongKet({},tkKieu,tkOff).from)+'.png'}
+function dataBlob(u){var b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/png'})}
+$('th_dam').onchange=veLai;$('th_vui').onchange=veLai;$('th_dong').onclick=function(){var dl=$('thiep');if(dl.close)dl.close();else dl.removeAttribute('open')};
+$('th_chia').onclick=function(){var im=$('th_img'),bl=dataBlob(im.src),f=new File([bl],im.dataset.ten,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}else LUU(bl,im.dataset.ten)};
+$('th_tai').onclick=function(){var im=$('th_img');LUU(dataBlob(im.src),im.dataset.ten)};
+$('mkThiep').onclick=function(){moThiep('ngay')};$('mkThiepK').onclick=function(){moThiep('ky')};
+
 var tkTimer=null;
-function tkW(){return {tuan:['tuần này','tuần trước','tuần tới'],thang:['tháng này','tháng trước','tháng tới'],nam:['năm nay','năm ngoái','năm tới']}[tkKieu]}
-function tkKey(){return 'tk-'+tkKieu+'-'+tongKet({},tkKieu,0).from}
-function tkFill(){var o=tkGet(tkKey())||{};$('tkh').textContent='Cảm nhận '+tkW()[0];var e=$('tk_cam');if(document.activeElement!==e)e.value=typeof o.cam==='string'?o.cam:''}
+function tkW(){return (tkOff?{tuan:['tuần trước','tuần trước nữa','tuần này'],thang:['tháng trước','tháng trước nữa','tháng này'],nam:['năm ngoái','năm kia','năm nay']}:{tuan:['tuần này','tuần trước','tuần tới'],thang:['tháng này','tháng trước','tháng tới'],nam:['năm nay','năm ngoái','năm tới']})[tkKieu]}
+function tkKey(){return 'tk-'+tkKieu+'-'+tongKet({},tkKieu,tkOff).from}
+function tkFill(){tkFillGoi();var o=tkGet(tkKey())||{};$('tkh').textContent='Cảm nhận '+tkW()[0];var e=$('tk_cam');if(document.activeElement!==e)e.value=typeof o.cam==='string'?o.cam:''}
 $('tk_cam').addEventListener('input',function(){var key=tkKey(),o=Object.assign({},tkGet(key)||{});o.cam=this.value;o.kieu=tkKieu;st('Đang viết…',false,'st3');clearTimeout(tkTimer);tkTimer=setTimeout(function(){tkSet(key,o)},900)});
 var micApi=null,micOn=false,rec=null;
 function micAdd(t){t=(t||'').trim();if(!t)return;var a=$(micT);a.value=(a.value.trim()?a.value.trim()+' ':'')+t;a.dispatchEvent(new Event('input'))}
@@ -339,8 +400,8 @@ function tongKet(D,kieu,off){off=off||0;var t=new Date(),from,to;
  function add(o,n){n=(n||'').trim();if(!n)return;var k=tkNorm(n),p=PC.filter(function(q){return tkNorm(q.ten)===k})[0];n=p?p.ten:n.charAt(0).toUpperCase()+n.slice(1);o[n]=(o[n]||0)+1}
  Object.keys(D).sort().forEach(function(k){if(k<from||k>to)return;var x=D[k];r.ngay++;r.nho+=x.nho;r.thap+=x.thap;r.bc+=x.bcs.length;add(r.la,x.la);(x.khac||'').split(/[,;·\n]/).forEach(function(n){add(r.hien,n)});if(x.vui&&x.vui.trim())r.vui.push({k:k,v:x.vui.trim()});
   x.bcs.forEach(function(e){if(e.la&&tkNorm(e.la)!==tkNorm(x.la))add(r.hien,e.la);if(e.dam){r.dam++;r.damL.push({k:k,e:e})}})});return r}
-function drawTK(D){var box=$('tk');if(!box)return;box.textContent='';var r=tongKet(D,tkKieu,0),q=tongKet(D,tkKieu,1),W=tkW(),tk=tkGet(tkKey())||{};
- box.appendChild(mk('p','small soft','Từ '+vn(r.from)+' đến hôm nay. App tự gom từ những ngày bạn đã viết.'));
+function drawTK(D){var box=$('tk');if(!box)return;box.textContent='';var r=tongKet(D,tkKieu,tkOff),q=tongKet(D,tkKieu,tkOff+1),W=tkW(),tk=tkGet(tkKey())||{};
+ box.appendChild(mk('p','small soft','Từ '+vn(r.from)+(tkOff?' đến '+vn(r.to):' đến hôm nay')+'. App tự gom từ những ngày bạn đã viết.'));if(tkOff){var bk=mk('button','linkbtn','← Về '+{tuan:'tuần này',thang:'tháng này',nam:'năm nay'}[tkKieu]);bk.type='button';bk.onclick=function(){tkXem(tkKieu,0)};box.appendChild(bk)}
  var tt=PC.filter(function(p){return p.nhom==='Năng lực tương lai'||p.nhom==='Phẩm chất châu ngọc'});function da(x){return tt.filter(function(p){return x.la[p.ten]||x.hien[p.ten]}).length}
  var g=mk('div','tkn');[[r.ngay,'ngày giữ giáo án',q.ngay],[r.dam,'lần tô đậm',q.dam],[da(r)+'/'+tt.length,'phẩm chất trọng tâm đã rèn',da(q)]].forEach(function(a){var c=mk('div');c.appendChild(mk('b','',a[0]));c.appendChild(mk('span','small',a[1]));c.appendChild(mk('span','small soft',W[1]+': '+a[2]));g.appendChild(c)});box.appendChild(g);
  function chips(t,o,empty){box.appendChild(mk('p','lab',t));var w=mk('div','chips'),ks=Object.keys(o).sort(function(a,b){return o[b]-o[a]});if(!ks.length)w.appendChild(mk('span','small soft',empty));ks.forEach(function(n){w.appendChild(mk('span','chip',n+' × '+o[n]))});box.appendChild(w)}
@@ -349,10 +410,12 @@ function drawTK(D){var box=$('tk');if(!box)return;box.textContent='';var r=tongK
  box.appendChild(mk('p','lab','Khoảnh khắc tô đậm · bấm ☆ để chọn khoảnh khắc đẹp nhất'));var l=mk('div','tkd');if(!r.damL.length)l.appendChild(mk('p','small soft','Chưa tô đậm lần nào. Bấm ★ ở bối cảnh trong ngày.'));
  r.damL.slice().reverse().slice(0,30).forEach(function(d){var key=d.k+' '+d.e.t+' '+(d.e.bc||'').slice(0,20),on=tk.dep===key,p=mk('p',on?'on':'');var s=mk('button','btn star',on?'★ Đẹp nhất':'☆ Chọn');s.type='button';s.setAttribute('aria-pressed',on);s.onclick=function(){var o=Object.assign({},tkGet(tkKey())||{});o.dep=on?'':key;o.kieu=tkKieu;o.cam=$('tk_cam').value;tkSet(tkKey(),o);drawTK(D)};p.appendChild(s);p.appendChild(document.createTextNode(' '+vn(d.k)+' · '+(d.e.bc||'(chưa ghi)')+(d.e.la?' → LÀ '+d.e.la:'')+(d.e.rv?'. '+d.e.rv:'')));l.appendChild(p)});box.appendChild(l);
  if(r.vui.length){box.appendChild(mk('p','lab','Niềm vui của '+W[0]));var v=mk('div','tkd');r.vui.slice().reverse().forEach(function(x){v.appendChild(mk('p','',vn(x.k)+' · Tôi vui vì '+x.v))});box.appendChild(v)}
+ if(tkKieu!=='tuan'){var tp=Object.keys(r.la).sort(function(a,b){return r.la[b]-r.la[a]})[0];if(tp)box.appendChild(mk('p','nhac small','Phẩm chất rèn nhiều nhất '+W[0]+': '+tp+' ('+r.la[tp]+' ngày).'))}
+ if(tkKieu==='nam'){var y0=r.from.slice(0,4),ml=[];for(var mi=1;mi<=12;mi++){var mk_=tkGet('tk-thang-'+y0+'-'+('0'+mi).slice(-2)+'-01');if(mk_&&mk_.dep)ml.push('Tháng '+mi+': '+mk_.dep.replace(/^\d{4}-\d\d-\d\d \d\d:\d\d /,''))}if(ml.length){box.appendChild(mk('p','lab','Khoảnh khắc đẹp nhất mỗi tháng'));var mv=mk('div','tkd');ml.forEach(function(s){mv.appendChild(mk('p','',s))});box.appendChild(mv)}}
  var nx=tt.filter(function(p){return !(r.la[p.ten]||r.hien[p.ten])})[0];if(nx)box.appendChild(mk('p','nhac small','Gợi ý cho '+W[2]+': rèn '+nx.ten+'. '+(nx.vi_sao||'')))}
-document.querySelectorAll('.tkk').forEach(function(b){b.onclick=function(){tkKieu=b.dataset.k;document.querySelectorAll('.tkk').forEach(function(x){x.setAttribute('aria-pressed',x===b)});tkFill();drawTK(S.days)}});
+document.querySelectorAll('.tkk').forEach(function(b){b.onclick=function(){tkKieu=b.dataset.k;tkOff=0;document.querySelectorAll('.tkk').forEach(function(x){x.setAttribute('aria-pressed',x===b)});tkFill();drawTK(TKD())}});
 function drawDays(){var ks=Object.keys(S.days).sort().reverse(),b=$('days');b.textContent='';
- drawTK(S.days);tkFill();
+ drawTK(S.days);tkFill();drawNhac(TKD());
  if(!ks.length){b.appendChild(mk('p','soft','Ngày đầu tiên bạn viết sẽ hiện ở đây.'));return}
  ks.forEach(function(k){var x=S.days[k],e=mk('button');e.type='button';e.appendChild(mk('span','',vn(k)));e.appendChild(mk('span','',x.la||'(chưa chọn)'));e.appendChild(mk('span','n soft','nhớ '+x.nho+' · thắp '+x.thap+(x.bcs.length?' · '+x.bcs.length+' bối cảnh':'')));e.onclick=function(){open(k);go('giao-an')};b.appendChild(e)})}
 $('xuat').onclick=function(){save();var blob=new Blob([JSON.stringify({loai:'giao-an-ca-nhan',phien_ban:1,xuat_luc:new Date().toISOString(),ten:S.ten,tk:S.tk,days:S.days},null,1)],{type:'application/json'});var a=mk('a');a.href=URL.createObjectURL(blob);a.download='giao-an-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);st('Đã tạo bản sao lưu '+Object.keys(S.days).length+' ngày. Cất file vào Zalo "Cloud của tôi", Google Drive hoặc iCloud.',false,'st2')};
