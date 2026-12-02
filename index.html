@@ -29,7 +29,7 @@ nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px 0;margin-bo
 nav button{flex:1 1 0;min-height:48px;border:1px solid var(--line);background:var(--paper);border-radius:8px;font-weight:600;cursor:pointer;padding:6px 8px;line-height:1.25}
 nav button[aria-selected="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-section.view{display:grid;gap:28px}#v2,#v3{max-width:760px}
+section.view{display:grid;gap:28px}#v2,#v3,#v4{max-width:760px}
 .block{display:grid;gap:14px;min-width:0}
 .grp{font-size:14px;font-weight:700;color:var(--moss);margin-top:8px}
 ol.nt{margin:0;padding:0;list-style:none;display:grid}
@@ -126,6 +126,8 @@ textarea{resize:vertical;min-height:64px}
 .linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;font-size:14px;cursor:pointer;padding:8px 4px;min-height:40px}
 .thiep{max-width:520px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);padding:16px}
 .thiep::backdrop{background:rgba(30,20,40,.5)}
+@media(max-width:560px){nav{display:grid;grid-template-columns:1fr 1fr}}
+.anto{margin-top:0}
 .tn{font-family:"Snell Roundhand","Segoe Script",cursive;font-size:28px;text-align:right;color:var(--accent);margin-top:32px}
 .hide,[hidden]{display:none!important}
 @media(max-width:760px){table.pc,table.pc tbody,table.pc tr,table.pc td,table.pc tbody th{display:block;width:100%!important}table.pc thead{display:none}table.pc tbody tr{border:1px solid var(--line);border-radius:12px;margin-bottom:16px;padding:14px 16px}table.pc th,table.pc td{border:0;padding:6px 0}table.pc .lab{display:block}}
@@ -142,7 +144,7 @@ textarea{resize:vertical;min-height:64px}
  <button class="btn sun" id="batdau" type="button">Bắt đầu</button>
 </div>
 
-<nav role="tablist" aria-label="Ba trang"><button id="t1" role="tab" aria-controls="v1">Nhận thức và phẩm chất</button><button id="t2" role="tab" aria-controls="v2">Giáo án của tôi</button><button id="t3" role="tab" aria-controls="v3">Tổng kết hành trình</button></nav>
+<nav role="tablist" aria-label="Bốn trang"><button id="t1" role="tab" aria-controls="v1">Nhận thức và phẩm chất</button><button id="t2" role="tab" aria-controls="v2">Giáo án của tôi</button><button id="t3" role="tab" aria-controls="v3">Tổng kết hành trình</button><button id="t4" role="tab" aria-controls="v4">Hướng dẫn</button></nav>
 
 <section class="view" id="v1" role="tabpanel" aria-labelledby="t1">
  <div class="block" id="nen"><h2>Nền tảng: định nghĩa và mục đích</h2><p class="soft">Giáo án đứng trên hai câu trả lời: con người là gì, và sống để làm gì. Nhận thức dẫn đường và phẩm chất là thứ mình chọn mỗi ngày, đứng trên nền này.</p>
@@ -219,6 +221,14 @@ textarea{resize:vertical;min-height:64px}
  </div>
  </div>
  <div class="block"><h2>Những ngày đã viết</h2><div class="days" id="days"></div></div>
+</section>
+<section class="view" id="v4" role="tabpanel" aria-labelledby="t4" hidden>
+ <div class="card"><h3>Dùng một ngày thế nào</h3><ol class="small">
+  <li><b>Sáng (1 phút):</b> chọn một nhận thức dẫn đường và phẩm chất “Hôm nay tôi LÀ”.</li>
+  <li><b>Trong ngày:</b> gặp chuyện thì bấm <b>+ BỐI CẢNH</b>, ghi luôn và review ngay. Làm tốt thì bấm ★ tô đậm.</li>
+  <li><b>Tối:</b> đọc tổng kết ngày app tự gom, nói hoặc viết “Tôi vui vì…”, rồi tạo thiệp.</li>
+  <li><b>Cuối tuần, tháng, năm:</b> app nhắc nhìn lại, bạn nói một đoạn cảm nhận.</li></ol>
+  <p class="small soft">Không cần bấm lưu: app tự lưu mỗi khi bạn gõ.</p></div>
  <div class="card">
   <h3>Giữ giáo án an toàn</h3>
   <p class="small">Giáo án tự lưu trên máy này, bạn không cần bấm lưu. Nhưng xoá dữ liệu trình duyệt hay đổi máy là mất, nên mỗi tuần tải một bản về cất riêng.</p>
@@ -233,17 +243,18 @@ textarea{resize:vertical;min-height:64px}
   <ol class="small"><li><b>iPhone:</b> mở trang bằng Safari, bấm nút Chia sẻ (ô vuông có mũi tên lên), chọn <b>Thêm vào MH chính</b>.</li><li><b>Android:</b> mở bằng Chrome, bấm dấu ⋮, chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.</li></ol>
   <p class="small soft">Sau đó giáo án mở như một ứng dụng, không cần mạng.</p>
  </div>
+ <div class="card anto" id="anto"><p class="lab">🔒 Bảo mật</p><p class="small">Giáo án chỉ nằm trên máy của bạn, không gửi đi đâu.</p><ul class="small">
+ <li>Khi bấm 🎤 để nói, giọng nói được gửi qua Google hoặc Apple để đổi thành chữ. Gõ tay thì chữ chỉ nằm trên máy bạn.</li>
+ <li>Xoá dữ liệu trình duyệt hay đổi máy là mất. Mỗi tuần bấm <b>Tải bản sao lưu</b> ở ngay trên.</li>
+</ul></div>
+ <p class="nguon"><b>Nguồn tham khảo:</b> lớp Khoa học Tâm thức của cô Nhất Phương Hồng. Nếu bạn cũng hiếu kỳ vì sao mọi điều trong cuộc sống đều có thể gọi tên và đúc thành công thức, và muốn mình lên trình mỗi ngày, mời bạn cùng Nga học ở lớp của cô nhé.</p>
 </section>
 
-<p class="nguon" style="margin-top:36px"><b>Nguồn tham khảo:</b> lớp Khoa học Tâm thức của cô Nhất Phương Hồng. Nếu bạn cũng hiếu kỳ vì sao mọi điều trong cuộc sống đều có thể gọi tên và đúc thành công thức, và muốn mình lên trình mỗi ngày, mời bạn cùng Nga học ở lớp của cô nhé.</p>
+
 <dialog id="thiep" class="thiep"><div class="block"><h3>Thiệp của bạn</h3>
  <img id="th_img" alt="Thiệp giáo án cá nhân" style="width:100%;border-radius:12px;border:1px solid var(--line)">
  <p class="small soft">Điện thoại: chọn Zalo, Facebook hoặc Lưu ảnh. Máy tính: ảnh tự tải về.</p>
  <div class="bar"><button class="btn sun" id="th_chia" type="button">Lưu và chia sẻ</button><button class="btn" id="th_dong" type="button">Đóng</button></div></div></dialog>
-<div class="anto" id="anto"><p class="lab">🔒 Bảo mật</p><p class="small">Giáo án chỉ nằm trên máy của bạn, không gửi đi đâu.</p><ul class="small">
- <li>Khi bấm 🎤 để nói, giọng nói được gửi qua Google hoặc Apple để đổi thành chữ. Gõ tay thì chữ chỉ nằm trên máy bạn.</li>
- <li>Xoá dữ liệu trình duyệt hay đổi máy là mất. Mỗi tuần vào tab <a href="#hanh-trinh" onclick="setTimeout(function(){var e=document.getElementById('xuat');if(e)e.scrollIntoView({block:'center'})},50)">Tổng kết hành trình</a>, kéo xuống mục “Giữ giáo án an toàn”, bấm <b>Tải bản sao lưu</b>.</li>
-</ul></div>
 <div class="tn" aria-label="Trúc Nga phụng sự">Trúc Nga <span class="tnp">phụng sự</span></div>
 </div>
 <script>
@@ -277,9 +288,9 @@ function chao(){$('tieude').textContent=S.ten?'Giáo án của '+S.ten:'Giáo á
 if(!coSan&&ok){$('chao').hidden=false}
 $('batdau').onclick=function(){S.ten=$('ten').value.trim();ghi();$('chao').hidden=true;chao();go('giao-an')};
 chao();
-function show(h){var v=h==='giao-an'?2:h==='hanh-trinh'?3:1;[1,2,3].forEach(function(i){$('v'+i).hidden=i!==v;$('t'+i).setAttribute('aria-selected',i===v)});if(v===3)drawDays()}
+function show(h){var v=h==='giao-an'?2:h==='hanh-trinh'?3:h==='huong-dan'?4:1;[1,2,3,4].forEach(function(i){$('v'+i).hidden=i!==v;$('t'+i).setAttribute('aria-selected',i===v)});if(v===3)drawDays();if(v===4&&typeof hienLanTai==='function')hienLanTai()}
 function go(h){if(location.hash.slice(1)!==h)location.hash=h;show(h);scrollTo(0,0)}
-$('t1').onclick=function(){go('pham-chat')};$('t2').onclick=function(){go('giao-an')};$('t3').onclick=function(){go('hanh-trinh')};
+$('t1').onclick=function(){go('pham-chat')};$('t2').onclick=function(){go('giao-an')};$('t3').onclick=function(){go('hanh-trinh')};$('t4').onclick=function(){go('huong-dan')};
 $('addbc').onclick=function(){d.bcs.push({t:hm(),bc:'',la:d.la,rv:'',dam:false});drawBcs();touch();var a=document.querySelectorAll('.bcx textarea');if(a.length>1)a[a.length-2].focus()};
 addEventListener('hashchange',function(){show(location.hash.slice(1))});
 function find(t){t=(t||'').toLowerCase().replace(/^người /,'').trim();return PC.filter(function(p){return p.ten.toLowerCase()===t})[0]}
