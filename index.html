@@ -239,8 +239,8 @@ textarea{resize:vertical;min-height:64px}
  <div id="th_chon" class="f"><label for="th_dam">Khoảnh khắc tô đậm đưa vào thiệp</label><select id="th_dam"></select></div>
  <label class="small"><input type="checkbox" id="th_vui" checked> Đưa câu “Tôi vui vì…” / cảm nhận vào thiệp</label>
  <img id="th_img" alt="Thiệp giáo án cá nhân" style="width:100%;border-radius:12px;border:1px solid var(--line)">
- <p class="small soft">Trên điện thoại: bấm Chia sẻ để gửi Zalo, Facebook, hoặc nhấn giữ ảnh để lưu.</p>
- <div class="bar"><button class="btn sun" id="th_chia" type="button">Chia sẻ</button><button class="btn" id="th_tai" type="button">Tải ảnh</button><button class="btn" id="th_dong" type="button">Đóng</button></div></div></dialog>
+ <p class="small soft">Điện thoại: chọn Zalo, Facebook hoặc Lưu ảnh. Máy tính: ảnh tự tải về.</p>
+ <div class="bar"><button class="btn sun" id="th_chia" type="button">Lưu và chia sẻ</button><button class="btn" id="th_dong" type="button">Đóng</button></div></div></dialog>
 <div class="anto" id="anto"><p class="lab">🔒 Giáo án của bạn được giữ thế nào</p><p class="small">Đây là cuốn giáo án của riêng bạn. Mọi điều bạn viết <b>chỉ nằm trên máy của bạn</b>.</p><ul class="small">
  <li>App không có tài khoản, không gửi giáo án đi đâu. Người tặng app cũng không xem được.</li>
  <li>Bấm 🎤 để nói thì giọng nói đi qua dịch vụ nghe của Google hoặc Apple để thành chữ. Muốn kín hoàn toàn thì gõ tay.</li>
@@ -384,7 +384,7 @@ function veLai(){var D=TKD(),c;
 function dataBlob(u){var b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/png'})}
 $('th_dam').onchange=veLai;$('th_vui').onchange=veLai;$('th_dong').onclick=function(){var dl=$('thiep');if(dl.close)dl.close();else dl.removeAttribute('open')};
 $('th_chia').onclick=function(){var im=$('th_img'),bl=dataBlob(im.src),f=new File([bl],im.dataset.ten,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}else LUU(bl,im.dataset.ten)};
-$('th_tai').onclick=function(){var im=$('th_img');LUU(dataBlob(im.src),im.dataset.ten)};
+
 $('mkThiep').onclick=function(){moThiep('ngay')};$('mkThiepK').onclick=function(){moThiep('ky')};
 
 var tkTimer=null;
