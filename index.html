@@ -353,7 +353,7 @@ function veThiep(o){var W=1080,H=1350,c=document.createElement('canvas');c.width
  x.font='36px system-ui,sans-serif';
  function wrap(t,font,color,max){x.font=font;x.fillStyle=color;var ws=t.split(' '),l='',ls=[];ws.forEach(function(w){var s=l?l+' '+w:w;if(x.measureText(s).width>820){ls.push(l);l=w}else l=s});if(l)ls.push(l);ls.slice(0,max).forEach(function(s,i){x.fillText(i===max-1&&ls.length>max?s+'…':s,W/2,y);y+=52});y+=24}
  (o.dong||[]).forEach(function(d){if(d&&y<H-230)wrap(d[0],d[1]||'36px system-ui,sans-serif',d[2]||'#33283f',d[3]||4)});
- x.fillStyle='#665a73';x.font='28px system-ui,sans-serif';x.fillText(o.duoi,W/2,H-150);x.fillStyle='#4f3f63';x.font='italic 44px Georgia,serif';x.fillText('Trúc Nga phụng sự',W/2,H-95);
+ x.fillStyle='#665a73';x.font='30px system-ui,sans-serif';x.fillText(o.duoi,W/2,H-110);
  if(HIEN_LINK){x.fillStyle='#665a73';x.font='24px system-ui,sans-serif';x.fillText('lightupdaily.github.io/giao-an-ca-nhan',W/2,H-58)}
  return c}
 var thiepLoai='ngay';
